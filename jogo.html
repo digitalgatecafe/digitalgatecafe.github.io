@@ -266,9 +266,9 @@
       document.getElementById('gamePlatform').textContent = entrada.console;
       document.getElementById('backLibrary').href = 'biblioteca.html?tipo=originais&console=' + encodeURIComponent(entrada.console);
       const img = document.getElementById('gameCover');
-      img.src = spritesCatalogo[entrada.console];
-      img.alt = 'Patamon com o console ' + entrada.console;
-      img.style.cssText = 'width:100%;max-height:260px;object-fit:contain;background:#d8e9bd;image-rendering:pixelated;padding:18px;';
+      img.src = 'capas/' + entrada.id + '.webp';
+      img.alt = 'Capa de ' + entrada.titulo;
+      img.style.cssText = 'width:100%;max-height:360px;object-fit:contain;image-rendering:auto;';
       document.getElementById('gameLanguage').textContent = 'Edições e idiomas: a conferir';
       document.getElementById('gameTranslator').hidden = true;
       document.getElementById('gameSynopsisTitle').textContent = 'Sobre o jogo';

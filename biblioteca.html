@@ -159,7 +159,7 @@
     .upcoming-label {display:inline-block;background:#262545;color:#f1e7d5;border:1px solid #77639c;padding:4px 12px;letter-spacing:1px;font-size:18px;margin-bottom:8px;}
     .library-upcoming {max-width:400px;margin:20px auto;cursor:default;}
     .catalog-game {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;text-decoration:none;line-height:1.15;}
-    .catalog-game img {width:88px;height:65px;object-fit:contain;image-rendering:pixelated;}
+    .catalog-game img {width:100%;height:auto;aspect-ratio:1;object-fit:contain;image-rendering:auto;}
     .catalog-game small {font:400 16px/1.1 'VT323',monospace;color:#355b4c;}
     .library-upcoming img {display:block;width:100%;max-width:280px;margin:0 auto 12px;}
     @media(max-width:600px){.library-step-nav{justify-content:center;text-align:center;}.console-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));}}
@@ -388,7 +388,7 @@
   }
   function cardOriginal(jogo) {
     const card=el('a','library-node catalog-game');card.href='jogo.html?id='+encodeURIComponent(jogo.id);
-    const img=el('img');img.src=sprites[jogo.console];img.alt='';img.loading='lazy';
+    const img=el('img');img.src='capas/'+jogo.id+'.webp';img.alt='Capa de '+jogo.titulo;img.loading='lazy';
     card.append(img,el('span','',jogo.titulo),el('small','','Ver ficha'));return card;
   }
   function cardPtbr(jogo) {
