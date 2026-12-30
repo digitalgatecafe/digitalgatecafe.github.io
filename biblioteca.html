@@ -146,6 +146,15 @@
       }
     }
 
+    .library-step-nav {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 22px;text-align:left;}
+    .library-back {background:#a9cfa0;color:#193d34;border:3px double #e2f1d5;padding:8px 16px;font-size:22px;cursor:pointer;}
+    .library-back:hover,.library-back:focus-visible {background:#d5e8c9;}
+    .library-step-title {color:#dcead2;font-size:clamp(22px,4vw,32px);font-weight:400;}
+    .console-grid button.library-node {min-width:0;}
+    .upcoming-label {display:inline-block;background:#262545;color:#f1e7d5;border:1px solid #77639c;padding:4px 12px;letter-spacing:1px;font-size:18px;margin-bottom:8px;}
+    .library-upcoming {max-width:400px;margin:20px auto;cursor:default;}
+    .library-upcoming img {display:block;width:100%;max-width:280px;margin:0 auto 12px;}
+    @media(max-width:600px){.library-step-nav{justify-content:center;text-align:center;}.console-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));}}
   </style>
 
   <link rel="icon" type="image/png" href="patamon.png">
@@ -250,9 +259,14 @@
 
         <div id="gameRoutes" class="reveal" hidden>
 
-          <div class="connector"></div>
+          <div class="library-step-nav" id="libraryStepNav" hidden>
+            <button type="button" class="library-back" id="libraryBack">← Voltar</button>
+            <span class="library-step-title" id="libraryStepTitle" aria-live="polite"></span>
+          </div>
 
-          <div class="branches">
+          <div class="connector" id="groupConnector"></div>
+
+          <div class="branches" id="groupChoices">
 
             <button class="library-node branch-node"
                     data-group="portateis"
@@ -355,6 +369,14 @@
   const nome = document.getElementById('consoleName');
 
   const categorias = document.querySelectorAll('.branch-node');
+  const groupChoices = document.getElementById('groupChoices');
+  const groupConnector = document.getElementById('groupConnector');
+  const stepNav = document.getElementById('libraryStepNav');
+  const stepTitle = document.getElementById('libraryStepTitle');
+  const back = document.getElementById('libraryBack');
+  const groupTitles = { portateis: 'Consoles portáteis', mesa: 'Consoles de mesa' };
+  let selectedGroup = null;
+  let selectedConsole = null;
 
   const catalogo = document.createElement('div');
 
@@ -421,11 +443,12 @@
     catalogo.replaceChildren();
     const titulo = document.createElement("h2"); titulo.textContent = "Biblioteca PlayStation";
     const card = document.createElement("article");
-    card.className = "library-node"; card.style.cssText = "max-width:400px;margin:20px auto;cursor:default;";
-    const capa = document.createElement("img"); capa.src = "digimon-world-2-em-breve.webp"; capa.alt = "Digimon World 2 — em breve em PT-BR"; capa.style.cssText = "display:block;width:100%;max-width:280px;margin:0 auto 12px;";
+    card.className = "library-node library-upcoming";
+    const capa = document.createElement("img"); capa.src = "digimon-world-2-em-breve.webp"; capa.alt = "Capa de Digimon World 2 — em breve em PT-BR";
     const nome = document.createElement("h3"); nome.textContent = "Digimon World 2";
-    const estado = document.createElement("p"); estado.textContent = "Próximo projeto de tradução PT-BR — em breve!";
-    card.append(capa,nome,estado); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
+    const status = document.createElement("span"); status.className = "upcoming-label"; status.textContent = "EM BREVE · PT-BR";
+    const estado = document.createElement("p"); estado.textContent = "Projeto de tradução em preparação. Ainda não disponível.";
+    card.append(capa,status,nome,estado); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
   }
 
   gamesButton.addEventListener('click', () => {
@@ -442,89 +465,95 @@
 
   });
 
-  categorias.forEach(categoria => {
+  function showGroups(focusGroup) {
+    selectedGroup = null;
+    selectedConsole = null;
+    groupChoices.hidden = false;
+    groupConnector.hidden = false;
+    stepNav.hidden = true;
+    lista.hidden = true;
+    tela.hidden = true;
+    catalogo.hidden = true;
+    lista.replaceChildren();
+    categorias.forEach(c => c.setAttribute('aria-expanded', 'false'));
+    if (focusGroup) document.querySelector('[data-group="' + focusGroup + '"]').focus();
+  }
 
-    categoria.addEventListener('click', () => {
+  function showConsoles(group, focusConsole) {
+    if (!grupos[group]) return;
+    selectedGroup = group;
+    selectedConsole = null;
+    groupChoices.hidden = true;
+    groupConnector.hidden = true;
+    stepNav.hidden = false;
+    stepTitle.textContent = groupTitles[group];
+    back.textContent = '← Voltar às categorias';
+    tela.hidden = true;
+    catalogo.hidden = true;
+    lista.replaceChildren();
+    categorias.forEach(c => c.setAttribute('aria-expanded', String(c.dataset.group === group)));
 
-      categorias.forEach(c => {
-        c.setAttribute('aria-expanded', 'false');
-      });
+    grupos[group].forEach(consoleNome => {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'library-node';
+      botao.dataset.console = consoleNome;
 
-      categoria.setAttribute('aria-expanded', 'true');
+      const imagem = document.createElement('img');
+      imagem.src = sprites[consoleNome];
+      imagem.alt = '';
+      imagem.style.cssText = 'width:160px;max-width:100%;display:block;margin:0 auto 10px;image-rendering:pixelated;';
 
-      lista.replaceChildren();
-
-      tela.hidden = true;
-      catalogo.hidden = true;
-
-      const consoles = grupos[categoria.dataset.group];
-
-      consoles.forEach(consoleNome => {
-
-        const botao = document.createElement('button');
-
-        botao.className = 'library-node';
-
-        botao.setAttribute('aria-pressed', 'false');
-
-        const imagem = document.createElement('img');
-
-        imagem.src = sprites[consoleNome];
-        imagem.alt = '';
-        imagem.style.width = '160px';
-        imagem.style.maxWidth = '100%';
-        imagem.style.display = 'block';
-        imagem.style.margin = '0 auto 10px';
-        imagem.style.imageRendering = 'pixelated';
-
-        botao.appendChild(imagem);
-
-        const titulo = document.createElement('span');
-
-        titulo.textContent = consoleNome;
-
-        botao.appendChild(titulo);
-
-        botao.addEventListener('click', () => {
-
-          lista.querySelectorAll('button').forEach(b => {
-            b.setAttribute('aria-pressed', 'false');
-          });
-
-          botao.setAttribute('aria-pressed', 'true');
-
-          if (consoleNome === 'WonderSwan') {
-
-            mostrarWonderSwan();
-
-          } else if (consoleNome === "PlayStation") {
-            mostrarPlayStation();
-          } else {
-
-            catalogo.hidden = true;
-
-            nome.textContent = consoleNome;
-
-            tela.hidden = false;
-
-          }
-
-        });
-
-        lista.appendChild(botao);
-
-      });
-
-      lista.hidden = false;
-
+      const titulo = document.createElement('span');
+      titulo.textContent = consoleNome;
+      botao.append(imagem, titulo);
+      botao.addEventListener('click', () => showConsole(consoleNome));
+      lista.appendChild(botao);
     });
 
+    lista.hidden = false;
+    const focusTarget = Array.from(lista.querySelectorAll('button')).find(b => b.dataset.console === focusConsole);
+    (focusTarget || lista.querySelector('button'))?.focus({preventScroll:true});
+  }
+
+  function showConsole(consoleNome, moveFocus = true) {
+    if (!selectedGroup || !grupos[selectedGroup].includes(consoleNome)) return;
+    selectedConsole = consoleNome;
+    lista.hidden = true;
+    stepTitle.textContent = '';
+    back.textContent = '← Voltar aos consoles';
+
+    if (consoleNome === 'WonderSwan') {
+      mostrarWonderSwan();
+    } else if (consoleNome === 'PlayStation') {
+      mostrarPlayStation();
+    } else {
+      catalogo.hidden = true;
+      nome.textContent = 'Biblioteca ' + consoleNome;
+      tela.hidden = false;
+    }
+    if (moveFocus) back.focus({preventScroll:true});
+  }
+
+  categorias.forEach(categoria => {
+    categoria.addEventListener('click', () => showConsoles(categoria.dataset.group));
   });
 
-  if (new URLSearchParams(location.search).get("console") === "PlayStation") {
+  back.addEventListener('click', () => {
+    if (selectedConsole) {
+      showConsoles(selectedGroup, selectedConsole);
+    } else if (selectedGroup) {
+      showGroups(selectedGroup);
+    }
+  });
+
+  // Preserve existing deep links from the home page and allow links to other consoles.
+  const requestedConsole = new URLSearchParams(location.search).get('console');
+  const requestedGroup = Object.keys(grupos).find(group => grupos[group].includes(requestedConsole));
+  if (requestedGroup) {
     gamesButton.click();
-    document.querySelector('[data-group="mesa"]').click();
-    lista.querySelector("button").click();
+    showConsoles(requestedGroup);
+    showConsole(requestedConsole, false);
   }
 
 </script>
