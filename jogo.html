@@ -177,7 +177,7 @@
             DOWNLOAD ↓
 
           </a>
-          <p id="catalogNote" hidden>O catálogo externo é uma busca geral. A disponibilidade, as versões e os idiomas precisam ser conferidos. O Digital Gate Café não hospeda estes arquivos. <a href="https://wikimon.net/List_of_Video_Games" target="_blank" rel="noopener noreferrer">Referência sobre os jogos</a>.</p>
+          <p id="catalogNote" hidden>O RetroGameTalk exige login para acessar o catálogo. O Digital Gate Café não hospeda estes arquivos. <a href="https://wikimon.net/List_of_Video_Games" target="_blank" rel="noopener noreferrer">Referência sobre os jogos</a>.</p>
 
         </div>
 
@@ -213,7 +213,7 @@
   </footer>
 
   <script src="jogos.js"></script>
-  <script src="catalogo-jogos.js?v=1"></script>
+  <script src="catalogo-jogos.js?v=2"></script>
   <script src="detalhes-jogos.js?v=1"></script>
 
   <script data-section>
@@ -269,14 +269,19 @@
       img.src = 'capas/' + entrada.id + '.webp';
       img.alt = 'Capa de ' + entrada.titulo;
       img.style.cssText = 'width:100%;max-height:360px;object-fit:contain;image-rendering:auto;';
-      document.getElementById('gameLanguage').textContent = 'Edições e idiomas: a conferir';
       document.getElementById('gameTranslator').hidden = true;
       document.getElementById('gameSynopsisTitle').textContent = 'Sobre o jogo';
       document.getElementById('gameSynopsis').textContent = entrada.descricao;
       document.getElementById('gameSynopsisBlock').hidden = false;
       const external = document.getElementById('gameDownload');
-      external.href = catalogoExterno;
-      external.textContent = 'CONSULTAR CATÁLOGO EXTERNO ↗';
+      const destino = new URL(entrada.repo || '', catalogoExterno);
+      if (!entrada.repo) destino.searchParams.set('search', entrada.titulo);
+      external.href = destino.href;
+      external.textContent = entrada.repo ? 'VER NO RETROGAMETALK ↗' : 'BUSCAR NO RETROGAMETALK ↗';
+      document.getElementById('gameLanguage').textContent = !entrada.repo
+        ? 'Página individual ainda não localizada. Confira o console nos resultados da busca.'
+        : entrada.patch ? 'O RetroGameTalk indica uma tradução para ' + entrada.patch + ' nesta página.'
+        : 'Confira os idiomas disponíveis na página do jogo.';
       document.getElementById('catalogNote').hidden = false;
       document.getElementById('gameDetails').hidden = false;
       document.getElementById('gameRating').hidden = true;
