@@ -30,25 +30,35 @@
     const ratingEnabled = panel.dataset.rating === 'true';
     const title = '[DGC] ' + id;
     const issueList = github + '/issues?q=' + encodeURIComponent('is:issue is:open "' + title + '" in:title');
-    panel.append(make('h2', ratingEnabled ? 'Avaliações e comentários' : 'Conversa no café'));
+    const ratingTarget = ratingEnabled && panel.dataset.ratingTarget ? document.getElementById(panel.dataset.ratingTarget) : null;
+    const ratingPanel = ratingTarget || panel;
+    panel.append(make('h2', ratingTarget ? 'Conversa no café' : ratingEnabled ? 'Avaliações e comentários' : 'Conversa no café'));
+    if (ratingTarget) ratingPanel.append(make('h2','Avalie este jogo'));
     const score = make('p', 'Carregando avaliações…', 'rating-summary');
-    if (ratingEnabled) panel.append(score);
+    if (ratingEnabled) ratingPanel.append(score);
     const form = make('form');
+    form.id = 'feedback-form-' + id;
+    let ratingSubmit = null, ratingResult = null;
     if (ratingEnabled) {
       const field = make('fieldset');
-      field.append(make('legend', 'Qual nota você dá para este jogo? (opcional)'));
+      field.append(make('legend', ratingTarget ? 'Escolha de 0 a 5 estrelas' : 'Qual nota você dá para este jogo? (opcional)'));
       const choices = make('div', null, 'rating-choices');
       for (let n = 0; n <= 5; n++) {
         const label = make('label', null, 'rating-option');
         const input = make('input'); input.type = 'radio'; input.name = 'nota'; input.value = String(n);
         input.setAttribute('aria-label', n + (n === 1 ? ' estrela' : ' estrelas'));
+        if (ratingTarget) input.setAttribute('form', form.id);
         const span = make('span', n === 0 ? '0 ☆' : n + ' ★');
         label.append(input, span); choices.append(label);
       }
       field.append(choices);
-      form.append(field);
+      if (ratingTarget) {
+        ratingSubmit = make('button','Votar no GitHub'); ratingSubmit.type = 'submit'; ratingSubmit.setAttribute('form',form.id);
+        ratingResult = make('p'); ratingResult.setAttribute('role','status');
+        ratingPanel.append(field,ratingSubmit,make('p','Confirme o voto com sua conta GitHub.', 'feedback-note'),ratingResult);
+      } else form.append(field);
     }
-    const label = make('label', 'Deixe seu comentário (opcional se votar)');
+    const label = make('label', ratingTarget ? 'Deixe seu comentário' : 'Deixe seu comentário (opcional se votar)');
     if (!ratingEnabled) label.textContent = 'Deixe seu comentário';
     const area = make('textarea'); area.name = 'comentario'; area.maxLength = 450;
     area.id = 'comentario-' + id; area.placeholder = 'Conte o que achou, domador!';
@@ -61,7 +71,10 @@
     form.addEventListener('submit', ev => {
       ev.preventDefault();
       const vote = new FormData(form).get('nota');
-      const message = area.value.trim();
+      const votingOnly = ratingSubmit && ev.submitter === ratingSubmit;
+      const message = votingOnly ? '' : area.value.trim();
+      if (votingOnly && vote == null) { ratingResult.textContent = 'Escolha uma nota de 0 a 5.'; return; }
+      if (ratingTarget && !votingOnly && !message) { result.textContent = 'Escreva um comentário ou use o botão de votação abaixo da capa.'; return; }
       if (vote == null && !message) { result.textContent = 'Escolha uma nota ou escreva um comentário.'; return; }
       const body = (vote == null ? '' : 'Nota: ' + vote + '/5\n\n') + 'Comentário:\n' + message;
       const url = github + '/issues/new?' + new URLSearchParams({title,body});
