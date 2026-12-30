@@ -4,6 +4,10 @@
     const gateRoutes = document.getElementById('gateRoutes');
     const gateLabel = document.getElementById('gateLabel');
 
+    const gateWind = new Audio('/audio/digital-gate.mp3');
+    gateWind.volume = 0.45;
+    gateWind.preload = 'auto';
+
     gateButton.addEventListener('click', function () {
 
       const isOpen = gateRoutes.classList.toggle('is-open');
@@ -17,6 +21,16 @@
       gateLabel.textContent = isOpen
         ? 'FECHAR DIGITAL GATE'
         : 'ABRIR DIGITAL GATE';
+
+      if (!isOpen) {
+        gateWind.pause();
+        return;
+      }
+      try {
+        if (sessionStorage.getItem('digitalgatecafe-home-audio') === 'off') return;
+      } catch {}
+      gateWind.currentTime = 0;
+      gateWind.play().catch(() => {});
 
     });
 
