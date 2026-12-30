@@ -5,24 +5,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Digimon Story Time Stranger | Digital Gate Café</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <link rel="icon" type="image/png" href="patamon.png">
 </head>
 
 <body>
 
   <header class="site-header">
-    <a href="index.html" class="logo">
-      <span class="logo-icon">☕</span>
-      <span>Digital Gate <small>Café</small></span>
-    </a>
-  </header>
+  <a href="index.html" class="logo pixel-cafe-logo" aria-label="Digital Gate Café — início">
+    <span class="pixel-mug" aria-hidden="true"><i class="pixel-steam"></i><i class="pixel-cup"></i><i class="pixel-handle"></i><i class="pixel-saucer"></i></span>
+    <span class="pixel-wordmark"><span class="pixel-brand-kicker">DIGIMON</span><span class="pixel-brand-main">DIGITAL GATE</span><span class="pixel-brand-cafe">CAFÉ <i aria-hidden="true"></i></span></span>
+  </a>
+</header>
 
   <main>
+<nav class="route-tree" aria-label="Rotas do portal">
+
+      <button
+        class="route-root"
+        id="gateButton"
+        type="button"
+        aria-expanded="false"
+        aria-controls="gateRoutes">
+
+        <span id="gateLabel">
+          ABRIR DIGITAL GATE
+        </span>
+
+        <span class="gate-arrow" aria-hidden="true">▼</span>
+
+      </button>
+
+      <div
+        class="route-reveal"
+        id="gateRoutes"
+        aria-hidden="true"
+        inert>
+
+        <div class="route-reveal-inner">
+
+          <div class="route-branches">
+
+            <a class="route-node" href="noticias.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-news"
+                alt="">
+
+              <span>NOTÍCIAS</span>
+
+            </a>
+
+            <a class="route-node" href="biblioteca.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-library"
+                alt="">
+
+              <span>BIBLIOTECA</span>
+
+            </a>
+
+            <a class="route-node" href="sobre.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-about"
+                alt="">
+
+              <span>SOBRE</span>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </nav>
 
     <section class="section">
 
-      <a href="index.html#noticias" class="primary-button">
+      <a href="noticias.html" class="primary-button">
         ← Voltar para notícias
       </a>
 
@@ -95,6 +162,7 @@
     </div>
   </footer>
 
+<script src="portal.js" defer></script>
 </body>
 
 </html>

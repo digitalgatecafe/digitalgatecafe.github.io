@@ -1,101 +1,14 @@
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Digimon Digital Gate Café</title>
-
-  <link rel="stylesheet" href="css/style.css?v=7">
-
-  <style>
-    .next-project-cover { background: #182044; padding: 16px; text-align: center; }
-    .next-project-cover img { display: block; width: 100%; max-width: 300px; height: auto; margin: auto; }
-    .featured-news {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-      border: 2px solid #52765e;
-      margin-bottom: 26px;
-      box-shadow: 0 4px 0 #b4c8ac;
-    }
-    .feature-covers {
-      padding: 18px;
-      background: #182044;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      place-items: center;
-      text-decoration: none;
-    }
-    .feature-covers img {
-      display: block;
-      width: 100%;
-      height: 155px;
-      object-fit: contain;
-      transition: transform .25s;
-    }
-    .feature-covers:hover img { transform: translateY(-3px); }
-    .featured-news .card-content {
-      padding: clamp(20px, 4vw, 34px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .featured-news .category { color: #355b4c; }
-    .featured-news h3 { font-size: clamp(32px, 4vw, 43px); line-height: 1.1; margin: 12px 0; }
-    .featured-news h3 a { color: var(--dark); text-decoration: none; }
-    .featured-news h3 a:hover { text-decoration: underline; }
-    .featured-news .primary-button { background: var(--green); margin-top: 18px; }
-    .featured-news .primary-button:hover { background: var(--border-green); }
-    @media(max-width:700px) {
-      .featured-news { grid-template-columns: 1fr; }
-      .feature-covers { padding: 12px; gap: 8px; }
-      .feature-covers img { height: clamp(100px, 30vw, 155px); }
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .feature-covers img { transition: none; }
-    }
-  
-    /* Retrato do administrador */
-    .creator-profile { display:grid; grid-template-columns: minmax(0, 250px) minmax(0,1fr); gap:clamp(24px,5vw,48px); align-items:center; text-align:left; }
-    .creator-portrait { width:100%; max-width:250px; margin:0 auto; }
-    .creator-frame { position:relative; padding:12px; background:#211a3a; border:4px solid #8270a6; box-shadow:inset 0 0 0 3px #10162c, 5px 5px 0 #253048; }
-    .creator-frame-inner { display:flex; justify-content:center; align-items:center; aspect-ratio:1/1.1; background:#10162c; border:2px solid #577c73; padding:10px; background-image:linear-gradient(45deg,#17223d 25%,transparent 25%,transparent 75%,#17223d 75%),linear-gradient(45deg,#17223d 25%,transparent 25%,transparent 75%,#17223d 75%); background-position:0 0,8px 8px; background-size:16px 16px; }
-    .creator-frame-inner img { display:block; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
-    .creator-tag { font-family:'Jersey 10',sans-serif; color:#d7ebcf; background:#10162c; border:2px solid #577c73; text-align:center; font-size:22px; padding:6px 5px; margin-top:8px; }
-    .creator-copy h2 { font-size:clamp(32px,4.5vw,48px); color:#193d34; line-height:1.1; margin:6px 0 16px; }
-    .creator-copy .eyebrow { color:#477c73; }
-    .creator-copy p { font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif; font-size:16px; line-height:1.75; margin:0 0 14px; color:#493c38; max-width:70ch; }
-    .creator-copy .creator-welcome { color:#193d34; font-weight:700; margin-bottom:0; }
-    @media (max-width:680px) { .creator-profile { grid-template-columns:1fr; } .creator-portrait { max-width:200px; } }
-
-  </style>
-
-  <link rel="icon" type="image/png" href="patamon.png">
-</head>
-
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=8"><link rel="icon" type="image/png" href="patamon.png"></head>
 <body>
-
-  <!-- IDENTIDADE DO PORTAL -->
-
-  <header class="site-header">
-
-    <a href="index.html" class="logo">
-      <span class="logo-icon">☕</span>
-      <span>Digital Gate <small>Café</small></span>
-    </a>
-
-  </header>
-
-  <main>
-
-    <!-- DIGITAL GATE -->
-
-    <nav class="route-tree" aria-label="Rotas do portal">
+<header class="site-header">
+  <a href="index.html" class="logo pixel-cafe-logo" aria-label="Digital Gate Café — início">
+    <span class="pixel-mug" aria-hidden="true"><i class="pixel-steam"></i><i class="pixel-cup"></i><i class="pixel-handle"></i><i class="pixel-saucer"></i></span>
+    <span class="pixel-wordmark"><span class="pixel-brand-kicker">DIGIMON</span><span class="pixel-brand-main">DIGITAL GATE</span><span class="pixel-brand-cafe">CAFÉ <i aria-hidden="true"></i></span></span>
+  </a>
+</header>
+<main>
+<nav class="route-tree" aria-label="Rotas do portal">
 
       <button
         class="route-root"
@@ -122,7 +35,7 @@
 
           <div class="route-branches">
 
-            <a class="route-node" href="#noticias">
+            <a class="route-node" href="noticias.html">
 
               <img
                 src="digivice.webp"
@@ -144,7 +57,7 @@
 
             </a>
 
-            <a class="route-node" href="#sobre">
+            <a class="route-node" href="sobre.html">
 
               <img
                 src="digivice.webp"
@@ -162,10 +75,7 @@
       </div>
 
     </nav>
-
-    <!-- APRESENTAÇÃO -->
-
-    <section class="hero">
+<section class="hero">
 
       <div class="hero-content">
 
@@ -183,33 +93,17 @@
           histórias e jogos de Digimon.
         </p>
 
-        <a href="biblioteca.html" class="primary-button">
-          Explorar biblioteca
-        </a>
-
       </div>
 
       <div class="hero-mascot">
-        <img src="patamon.png"
-     class="patamon-sprite"
-     alt="Patamon, anfitrião do Digital Gate Café">
-        <p>Patamon está te esperando!</p>
-      </div>
+  <button type="button" class="patamon-gift" id="giftButton" aria-haspopup="dialog" aria-controls="yearGift">
+    <span class="gift-bubble">Clique em mim!</span>
+    <img src="patamon-presente.webp" class="patamon-sprite" alt="Patamon segurando um presente de fim de ano">
+  </button>
+</div>
 
     </section>
-
-    <!-- NOTÍCIAS -->
-
-    <section class="section" id="noticias">
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">FIQUE POR DENTRO</span>
-          <h2>Últimas notícias</h2>
-        </div>
-      </div>
-
-      <article class="content-card featured-news" id="destaque">
+<section class="section home-highlights" aria-labelledby="highlightsTitle"><div class="section-heading"><h2 id="highlightsTitle">Destaques</h2></div><div class="home-highlight-grid"><article class="content-card featured-news" id="destaque">
         <a class="feature-covers" href="noticia-wonderswan-ptbr.html" aria-label="Ler matéria especial sobre os quatro jogos traduzidos">
           <img src="1-Digimon-Anode-Cathode-Tamer-PTBR.png" alt="Capa de Digimon Anode/Cathode Tamer">
           <img src="2-Digimon-Adventure-02-Tag-Tamers-PTBR.png" alt="Capa de Digimon Adventure 02: Tag Tamers">
@@ -219,111 +113,28 @@
         <div class="card-content">
           <span class="category">Destaque · Traduções de fãs</span>
           <h3><a href="noticia-wonderswan-ptbr.html">Quatro clássicos de Digimon do WonderSwan agora em português!</a></h3>
-          <p>Uma viagem de volta ao Mundo Digital, com quatro aventuras que chegam à nossa biblioteca em português brasileiro. Um presente para quem ama Digimon e guarda carinho pelos jogos do WonderSwan.</p>
+          <p>Quatro aventuras clássicas agora em português brasileiro.</p>
           <p><strong>Traduções PT-BR: Mestre Tyranomon (MasterTyranomon).</strong></p>
           <a href="noticia-wonderswan-ptbr.html" class="primary-button">LER MATÉRIA →</a>
         </div>
-      </article>
-
-      <div class="news-grid">
-
-        <article class="content-card">
-
- <a href="noticia-time-stranger.html">
-  <img src="digimon-story-time-stranger-expansion-dlc-in-development-v0-mn3zxc6ydiqg1.webp"
-       alt="Digimon Story Time Stranger"
-       style="width: 100%; display: block;">
-</a>
-
-          <div class="card-content">
-            <span class="category">Notícias</span>
-            
-<h3>
-  <a href="noticia-time-stranger.html">
-    Digimon Story Time Stranger receberá nova expansão em 2027
-  </a>
-</h3>
-<p>
-  Anunciada em 3 de setembro de 2026, a expansão
-  A Hero's Eternal Legacy trará uma nova aventura
-  <a href="noticia-time-stranger.html" class="primary-button">
-  LER NOTÍCIA →
-</a>
-</p>
-
-<p>
-  <a href="https://www.bandainamcoent.com/pt_br/news/digimon-story-time-stranger-a-heros-eternal-legacy-expansion"
-     target="_blank"
-     rel="noopener noreferrer">
-    Fonte: Bandai Namco
-  </a>
-</p>
-
-          </div>
-
-        </article>
-
-        <article class="content-card">
+      </article><article class="content-card">
 
           <div class="next-project-cover"><img src="digimon-world-2-em-breve.webp" alt="Capa de Digimon World 2 — em breve em português brasileiro" loading="lazy"></div>
 
           <div class="card-content">
             <span class="category">Próximo projeto · Em breve</span>
             <h3>Digimon World 2 — PT-BR</h3>
-            <p>Nosso próximo destino é o PlayStation! Uma nova jornada de tradução pelo Mundo Digital, com carinho do Mestre Tyranomon.</p>
+            <p>Nosso próximo projeto de tradução para PlayStation.</p>
             <a href="biblioteca.html?console=PlayStation" class="primary-button">VER PROJETO →</a>
           </div>
 
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- BIBLIOTECA -->
-
-    <section class="section library-preview" id="biblioteca">
-
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">MEMÓRIA DIGITAL</span>
-          <h2>Biblioteca de jogos</h2>
-        </div>
-      </div>
-
-      <p>
-        Uma viagem pela história dos jogos Digimon,
-        passando por diferentes gerações e plataformas.
-      </p>
-
-    </section>
-
-    <!-- SOBRE -->
-
-    <section class="section about creator-profile" id="sobre" aria-labelledby="creatorName">
-      <figure class="creator-portrait">
-        <div class="creator-frame">
-          <div class="creator-frame-inner">
-            <img src="mestre-tyranomon.webp" alt="Avatar do Mestre Tyranomon, em uma moldura de pixel art" loading="lazy" width="640" height="720">
-          </div>
-          <figcaption class="creator-tag">MESTRE TYRANOMON</figcaption>
-        </div>
-      </figure>
-      <div class="creator-copy">
-        <span class="eyebrow">SOBRE O CRIADOR</span>
-        <h2 id="creatorName">Olá, eu sou o Mestre Tyranomon!</h2>
-        <p>Tenho 27 anos e sou um apaixonado por Digimon. A franquia sempre pareceu fazer parte da minha vida, seja nas aventuras que acompanhei, nos jogos que me marcaram ou nas memórias que guardo com tanto carinho.</p>
-        <p>O Digital Gate Café nasceu dessa paixão. Quero reunir e organizar projetos e jogos feitos ou traduzidos por fãs, compartilhar nossas descobertas e ajudar a preservar cada pedacinho dessa história. Acredito que, com a dedicação da comunidade, a franquia que tanto amo terá uma vida ainda mais longa.</p>
-        <p>Aqui, cada tradução, cada jogo e cada visita é um convite para celebrar o Mundo Digital juntos. Prepare sua xícara, escolha sua próxima aventura e fique à vontade.</p>
-        <p class="creator-welcome">Sejam bem-vindos ao café mais amado do Digimundo! ☕</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- RODAPÉ -->
-
-  <footer class="site-footer">
+        </article></div></section>
+<dialog id="yearGift" class="year-gift" aria-labelledby="yearGiftTitle">
+  <div class="year-gift-bar"><h2 id="yearGiftTitle">Adeus, 2026!</h2><button type="button" id="closeGift" aria-label="Fechar surpresa">×</button></div>
+  <img src="adeus-2026.webp" alt="Adeus 2026! Uma despedida dos Digimon em um cenário retrô.">
+</dialog>
+</main>
+<footer class="site-footer">
 
     <p>Digimon Digital Gate Café © 2026</p>
 
@@ -334,33 +145,6 @@
       <small style="font-family:system-ui,sans-serif;font-size:11px;color:#d8dedf;">Visualizações de páginas · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer" style="color:#bee4aa;">Privacidade</a></small>
     </div>
   </footer>
-
-  <!-- CONTROLE DO DIGITAL GATE -->
-
-  <script>
-
-    const gateButton = document.getElementById('gateButton');
-    const gateRoutes = document.getElementById('gateRoutes');
-    const gateLabel = document.getElementById('gateLabel');
-
-    gateButton.addEventListener('click', function () {
-
-      const isOpen = gateRoutes.classList.toggle('is-open');
-
-      gateButton.setAttribute('aria-expanded', String(isOpen));
-
-      gateRoutes.setAttribute('aria-hidden', String(!isOpen));
-
-      gateRoutes.inert = !isOpen;
-
-      gateLabel.textContent = isOpen
-        ? 'FECHAR DIGITAL GATE'
-        : 'ABRIR DIGITAL GATE';
-
-    });
-
-  </script>
-
+<script src="portal.js" defer></script>
 </body>
-
 </html>
