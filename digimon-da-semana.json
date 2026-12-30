@@ -1,0 +1,21 @@
+{
+  "current": {
+    "weekStart": "2026-12-28",
+    "identity": "tyranomon",
+    "nome": "Tyranomon",
+    "sprite": "sprites-semana/tyranomon-2026-12-28.png",
+    "nivel": "Adulto · Dados",
+    "descricao": "Dinossauro de temperamento amigável que domina o ataque Fire Breath.",
+    "fonte": "https://wikimon.net/Tyranomon",
+    "credito": "garudo9",
+    "sourceFile": "sprite thread/087_Tyrannomon.png"
+  },
+  "history": [
+    {
+      "weekStart": "2026-12-28",
+      "identity": "tyranomon",
+      "nome": "Tyranomon",
+      "sourceFile": "sprite thread/087_Tyrannomon.png"
+    }
+  ]
+}
