@@ -153,6 +153,9 @@
     .console-grid button.library-node {min-width:0;}
     .upcoming-label {display:inline-block;background:#262545;color:#f1e7d5;border:1px solid #77639c;padding:4px 12px;letter-spacing:1px;font-size:18px;margin-bottom:8px;}
     .library-upcoming {max-width:400px;margin:20px auto;cursor:default;}
+    .catalog-game {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;text-decoration:none;line-height:1.15;}
+    .catalog-game img {width:88px;height:65px;object-fit:contain;image-rendering:pixelated;}
+    .catalog-game small {font:400 16px/1.1 'VT323',monospace;color:#355b4c;}
     .library-upcoming img {display:block;width:100%;max-width:280px;margin:0 auto 12px;}
     @media(max-width:600px){.library-step-nav{justify-content:center;text-align:center;}.console-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));}}
   </style>
@@ -337,6 +340,7 @@
   </footer>
 
   <script src="jogos.js"></script>
+  <script src="catalogo-jogos.js?v=1"></script>
 
 <script>
 
@@ -391,6 +395,36 @@
 
   tela.before(catalogo);
 
+  function adicionarJogosDoCatalogo(consoleNome, grade) {
+    catalogoJogos.filter(jogo => jogo.console === consoleNome).forEach(jogo => {
+      const card = document.createElement('a');
+      card.href = 'jogo.html?id=' + encodeURIComponent(jogo.id);
+      card.className = 'library-node catalog-game';
+      const imagem = document.createElement('img');
+      imagem.src = spritesCatalogo[consoleNome];
+      imagem.alt = '';
+      imagem.loading = 'lazy';
+      const titulo = document.createElement('span');
+      titulo.textContent = jogo.titulo;
+      const status = document.createElement('small');
+      status.textContent = 'Ver ficha';
+      card.append(imagem, titulo, status);
+      grade.append(card);
+    });
+  }
+
+  function mostrarCatalogo(consoleNome) {
+    catalogo.replaceChildren();
+    const titulo = document.createElement('h2');
+    titulo.textContent = 'Biblioteca ' + consoleNome;
+    const grade = document.createElement('div');
+    grade.className = 'console-grid';
+    adicionarJogosDoCatalogo(consoleNome, grade);
+    catalogo.append(titulo, grade);
+    catalogo.hidden = false;
+    tela.hidden = true;
+  }
+
   function mostrarWonderSwan() {
 
     catalogo.replaceChildren();
@@ -437,6 +471,7 @@
 
     });
 
+    adicionarJogosDoCatalogo('WonderSwan', grade);
     catalogo.appendChild(grade);
 
     catalogo.hidden = false;
@@ -453,7 +488,7 @@
     const nome = document.createElement("h3"); nome.textContent = "Digimon World 2";
     const status = document.createElement("span"); status.className = "upcoming-label"; status.textContent = "EM BREVE · PT-BR";
     const estado = document.createElement("p"); estado.textContent = "Projeto de tradução em preparação. Ainda não disponível.";
-    const detalhes = document.createElement("a"); detalhes.href = "digimon-world-2.html"; detalhes.className = "primary-button"; detalhes.textContent = "VER PROJETO →"; detalhes.style.marginTop = "12px"; card.append(capa,status,nome,estado,detalhes); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
+    const detalhes = document.createElement("a"); detalhes.href = "digimon-world-2.html"; detalhes.className = "primary-button"; detalhes.textContent = "VER PROJETO →"; detalhes.style.marginTop = "12px"; card.append(capa,status,nome,estado,detalhes); const grade = document.createElement("div"); grade.className = "console-grid"; adicionarJogosDoCatalogo("PlayStation", grade); catalogo.append(titulo,card,grade); catalogo.hidden = false; tela.hidden = true;
   }
 
   gamesButton.addEventListener('click', () => {
@@ -533,9 +568,7 @@
     } else if (consoleNome === 'PlayStation') {
       mostrarPlayStation();
     } else {
-      catalogo.hidden = true;
-      nome.textContent = 'Biblioteca ' + consoleNome;
-      tela.hidden = false;
+      mostrarCatalogo(consoleNome);
     }
     if (moveFocus) back.focus({preventScroll:true});
   }

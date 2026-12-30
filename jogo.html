@@ -144,7 +144,7 @@
 
     <section class="section game-page">
 
-      <a href="biblioteca.html" class="primary-button">
+      <a id="backLibrary" href="biblioteca.html" class="primary-button">
         ← Voltar à biblioteca
       </a>
 
@@ -157,15 +157,15 @@
 
         <div class="game-info">
 
-          <span class="game-platform">WonderSwan</span>
+          <span class="game-platform" id="gamePlatform">WonderSwan</span>
 
           <h1 id="gameTitle"></h1>
 
-          <p>Idioma: Português brasileiro</p>
-          <p><strong>Tradução PT-BR: Mestre Tyranomon (MasterTyranomon)</strong></p>
+          <p id="gameLanguage">Idioma: Português brasileiro</p>
+          <p id="gameTranslator"><strong>Tradução PT-BR: Mestre Tyranomon (MasterTyranomon)</strong></p>
 
           <section class="game-synopsis" id="gameSynopsisBlock" hidden>
-            <h2>Sinopse da história</h2>
+            <h2 id="gameSynopsisTitle">Sinopse da história</h2>
             <p id="gameSynopsis"></p>
           </section>
 
@@ -177,6 +177,7 @@
             DOWNLOAD ↓
 
           </a>
+          <p id="catalogNote" hidden>O catálogo externo é uma busca geral. A disponibilidade, as versões e os idiomas precisam ser conferidos. O Digital Gate Café não hospeda estes arquivos. <a href="https://wikimon.net/List_of_Video_Games" target="_blank" rel="noopener noreferrer">Referência sobre os jogos</a>.</p>
 
         </div>
 
@@ -212,6 +213,7 @@
   </footer>
 
   <script src="jogos.js"></script>
+  <script src="catalogo-jogos.js?v=1"></script>
   <script src="detalhes-jogos.js?v=1"></script>
 
   <script>
@@ -221,6 +223,8 @@
     const id = parametros.get('id');
 
     const jogo = jogosWonderSwan.find(item => item.id === id);
+
+    const entrada = catalogoJogos.find(item => item.id === id);
 
     if (jogo) {
 
@@ -255,6 +259,26 @@
       feedback.dataset.ratingTarget = 'gameRating';
       feedback.hidden = false;
 
+    } else if (entrada) {
+      document.title = entrada.titulo + ' | Digital Gate Café';
+      document.getElementById('gameTitle').textContent = entrada.titulo;
+      document.getElementById('gamePlatform').textContent = entrada.console;
+      document.getElementById('backLibrary').href = 'biblioteca.html?console=' + encodeURIComponent(entrada.console);
+      const img = document.getElementById('gameCover');
+      img.src = spritesCatalogo[entrada.console];
+      img.alt = 'Patamon com o console ' + entrada.console;
+      img.style.cssText = 'width:100%;max-height:260px;object-fit:contain;background:#d8e9bd;image-rendering:pixelated;padding:18px;';
+      document.getElementById('gameLanguage').textContent = 'Edições e idiomas: a conferir';
+      document.getElementById('gameTranslator').hidden = true;
+      document.getElementById('gameSynopsisTitle').textContent = 'Sobre o jogo';
+      document.getElementById('gameSynopsis').textContent = entrada.descricao;
+      document.getElementById('gameSynopsisBlock').hidden = false;
+      const external = document.getElementById('gameDownload');
+      external.href = catalogoExterno;
+      external.textContent = 'CONSULTAR CATÁLOGO EXTERNO ↗';
+      document.getElementById('catalogNote').hidden = false;
+      document.getElementById('gameDetails').hidden = false;
+      document.getElementById('gameRating').hidden = true;
     } else {
 
       document.getElementById('gameError').hidden = false;
