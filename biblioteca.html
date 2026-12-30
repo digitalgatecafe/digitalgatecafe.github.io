@@ -41,10 +41,15 @@
       transform: translateY(-3px);
     }
 
-    .root-node {
-      min-width: 180px;
-      margin: 20px auto;
-    }
+    .library-kinds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+    .library-kind {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:110px;line-height:1.12;}
+    .library-kind small {font:400 17px/1.1 'VT323',monospace;color:#355b4c;}
+    .mod-card {text-align:left;cursor:default;line-height:1.3;}
+    .mod-card h3 {font-size:25px;margin:0 0 8px;}
+    .mod-card p {font-size:18px;margin:7px 0;}
+    .mod-card .primary-button {display:inline-block;margin-top:10px;}
+    .mod-platform-heading {margin-top:25px;}
+    @media(max-width:700px){.library-kinds{grid-template-columns:1fr;gap:12px;}.library-kind{min-height:78px;}}
 
     .branches {
       display: grid;
@@ -256,25 +261,21 @@
 
       <div class="library-panel">
 
-        <button class="library-node root-node"
-                id="gamesButton"
-                aria-expanded="false"
-                aria-controls="gameRoutes">
-
-          JOGOS ▼
-
-        </button>
-
-        <div id="gameRoutes" class="reveal" hidden>
+        <div id="gameRoutes" class="reveal">
+          <div class="library-kinds" id="kindChoices" aria-label="Tipos de conteúdo">
+            <button class="library-node library-kind" type="button" data-kind="ptbr">JOGOS EM PORTUGUÊS<small>Traduções e projetos</small></button>
+            <button class="library-node library-kind" type="button" data-kind="originais">JOGOS ORIGINAIS<small>Catálogo por console</small></button>
+            <button class="library-node library-kind" type="button" data-kind="mods">MODS<small>Modificações feitas por fãs</small></button>
+          </div>
 
           <div class="library-step-nav" id="libraryStepNav" hidden>
             <button type="button" class="library-back" id="libraryBack">← Voltar</button>
             <span class="library-step-title" id="libraryStepTitle" aria-live="polite"></span>
           </div>
 
-          <div class="connector" id="groupConnector"></div>
+          <div class="connector" id="groupConnector" hidden></div>
 
-          <div class="branches" id="groupChoices">
+          <div class="branches" id="groupChoices" hidden>
 
             <button class="library-node branch-node"
                     data-group="portateis"
@@ -308,9 +309,9 @@
             <img src="patamon-espera.png"
                  alt="Patamon esperando com seu café">
 
-            <h2>Rota digital em construção...</h2>
+            <h2 id="waitingHeading">Rota digital em construção...</h2>
 
-            <p>Ainda estamos preparando esta biblioteca.</p>
+            <p id="waitingMessage">Ainda estamos preparando esta biblioteca.</p>
 
             <p>
               Enquanto isso, pegue um café e tenha
@@ -341,259 +342,113 @@
 
   <script src="jogos.js"></script>
   <script src="catalogo-jogos.js?v=1"></script>
+  <script src="catalogo-mods.js?v=1"></script>
 
 <script>
-
-  const grupos = {
-
-    portateis: [
-      'WonderSwan',
-      'Game Boy Advance',
-      'Nintendo DS',
-      'PSP'
-    ],
-
-    mesa: [
-      'PlayStation',
-      'PlayStation 2'
-    ]
-
-  };
-
-  const sprites = {
-
-    'WonderSwan': 'patamon-wonderswan.gif',
-    'Game Boy Advance': 'patamon-gba.gif',
-    'Nintendo DS': 'patamon-ds.gif',
-    'PSP': 'patamon-psp.gif',
-    'PlayStation': 'patamon-ps1.gif',
-    'PlayStation 2': 'patamon-ps2.gif'
-
-  };
-
-  const gamesButton = document.getElementById('gamesButton');
-  const routes = document.getElementById('gameRoutes');
-  const lista = document.getElementById('consoleList');
-  const tela = document.getElementById('waitingScreen');
-  const nome = document.getElementById('consoleName');
-
-  const categorias = document.querySelectorAll('.branch-node');
-  const groupChoices = document.getElementById('groupChoices');
-  const groupConnector = document.getElementById('groupConnector');
-  const stepNav = document.getElementById('libraryStepNav');
-  const stepTitle = document.getElementById('libraryStepTitle');
-  const back = document.getElementById('libraryBack');
-  const groupTitles = { portateis: 'Consoles portáteis', mesa: 'Consoles de mesa' };
-  let selectedGroup = null;
-  let selectedConsole = null;
-
-  const catalogo = document.createElement('div');
-
-  catalogo.className = 'reveal';
-  catalogo.hidden = true;
-  catalogo.style.marginTop = '35px';
-
-  tela.before(catalogo);
-
-  function adicionarJogosDoCatalogo(consoleNome, grade) {
-    catalogoJogos.filter(jogo => jogo.console === consoleNome).forEach(jogo => {
-      const card = document.createElement('a');
-      card.href = 'jogo.html?id=' + encodeURIComponent(jogo.id);
-      card.className = 'library-node catalog-game';
-      const imagem = document.createElement('img');
-      imagem.src = spritesCatalogo[consoleNome];
-      imagem.alt = '';
-      imagem.loading = 'lazy';
-      const titulo = document.createElement('span');
-      titulo.textContent = jogo.titulo;
-      const status = document.createElement('small');
-      status.textContent = 'Ver ficha';
-      card.append(imagem, titulo, status);
-      grade.append(card);
-    });
+(() => {
+  const grupos = {portateis:['WonderSwan','Game Boy Advance','Nintendo DS','PSP'],mesa:['PlayStation','PlayStation 2']};
+  const sprites = spritesCatalogo;
+  const byId = id => document.getElementById(id);
+  const tipos = byId('kindChoices'), groupChoices = byId('groupChoices'), groupConnector = byId('groupConnector');
+  const lista = byId('consoleList'), tela = byId('waitingScreen'), stepNav = byId('libraryStepNav'), stepTitle = byId('libraryStepTitle'), back = byId('libraryBack');
+  const kindButtons = Array.from(tipos.querySelectorAll('[data-kind]'));
+  const groupButtons = Array.from(groupChoices.querySelectorAll('[data-group]'));
+  const kindTitles = {ptbr:'Jogos em português',originais:'Jogos originais',mods:'Mods'};
+  const groupTitles = {portateis:'Consoles portáteis',mesa:'Consoles de mesa'};
+  let selectedKind = null, selectedGroup = null, selectedConsole = null;
+  const catalogo = document.createElement('div'); catalogo.className='reveal'; catalogo.hidden=true; catalogo.style.marginTop='22px'; tela.before(catalogo);
+  function el(tag, cls, txt) { const node=document.createElement(tag); if(cls)node.className=cls; if(txt)node.textContent=txt; return node; }
+  function hideViews() { tipos.hidden=true; groupChoices.hidden=true; groupConnector.hidden=true; lista.hidden=true; tela.hidden=true; catalogo.hidden=true; }
+  function nav(title,label) {stepNav.hidden=false;stepTitle.textContent=title;back.textContent=label;}
+  function consoles(group) { return grupos[group].filter(c => selectedKind !== 'ptbr' || c === 'WonderSwan' || c === 'PlayStation'); }
+  function showKinds(focusKind) {
+    hideViews(); selectedKind=null;selectedGroup=null;selectedConsole=null;stepNav.hidden=true;tipos.hidden=false;
+    if(focusKind)kindButtons.find(b=>b.dataset.kind===focusKind)?.focus({preventScroll:true});
   }
-
-  function mostrarCatalogo(consoleNome) {
-    catalogo.replaceChildren();
-    const titulo = document.createElement('h2');
-    titulo.textContent = 'Biblioteca ' + consoleNome;
-    const grade = document.createElement('div');
-    grade.className = 'console-grid';
-    adicionarJogosDoCatalogo(consoleNome, grade);
-    catalogo.append(titulo, grade);
-    catalogo.hidden = false;
-    tela.hidden = true;
+  function showKind(kind, focusGroup) {
+    if(!kindTitles[kind])return;
+    selectedKind=kind;selectedGroup=null;selectedConsole=null;hideViews();
+    nav(kindTitles[kind],'← Voltar às categorias');
+    if(kind==='mods') {showMods();back.focus({preventScroll:true});return;}
+    groupChoices.hidden=false;
+    groupButtons.forEach(b=>{b.hidden=consoles(b.dataset.group).length===0;b.setAttribute('aria-expanded','false');});
+    (groupButtons.find(b=>b.dataset.group===focusGroup && !b.hidden)||groupButtons.find(b=>!b.hidden))?.focus({preventScroll:true});
   }
-
-  function mostrarWonderSwan() {
-
-    catalogo.replaceChildren();
-
-    const titulo = document.createElement('h2');
-
-    titulo.textContent = 'Biblioteca WonderSwan';
-
-    catalogo.appendChild(titulo);
-
-    const grade = document.createElement('div');
-
-    grade.className = 'console-grid';
-
-    jogosWonderSwan.forEach(jogo => {
-
-      const card = document.createElement('a');
-
-      card.href = 'jogo.html?id=' + jogo.id;
-      card.className = 'library-node';
-      card.style.textDecoration = 'none';
-      card.style.display = 'flex';
-      card.style.flexDirection = 'column';
-      card.style.alignItems = 'center';
-      card.style.gap = '15px';
-
-      const capa = document.createElement('img');
-
-      capa.src = jogo.capa;
-      capa.alt = 'Capa de ' + jogo.titulo;
-      capa.style.width = '100%';
-      capa.style.aspectRatio = '3 / 4';
-      capa.style.objectFit = 'contain';
-      capa.loading = 'lazy';
-
-      const nomeJogo = document.createElement('span');
-
-      nomeJogo.textContent = jogo.titulo;
-
-      card.appendChild(capa);
-      card.appendChild(nomeJogo);
-
-      grade.appendChild(card);
-
-    });
-
-    adicionarJogosDoCatalogo('WonderSwan', grade);
-    catalogo.appendChild(grade);
-
-    catalogo.hidden = false;
-    tela.hidden = true;
-
-  }
-
-  function mostrarPlayStation() {
-    catalogo.replaceChildren();
-    const titulo = document.createElement("h2"); titulo.textContent = "Biblioteca PlayStation";
-    const card = document.createElement("article");
-    card.className = "library-node library-upcoming";
-    const capa = document.createElement("img"); capa.src = "digimon-world-2-em-breve.webp"; capa.alt = "Capa de Digimon World 2 — em breve em PT-BR";
-    const nome = document.createElement("h3"); nome.textContent = "Digimon World 2";
-    const status = document.createElement("span"); status.className = "upcoming-label"; status.textContent = "EM BREVE · PT-BR";
-    const estado = document.createElement("p"); estado.textContent = "Projeto de tradução em preparação. Ainda não disponível.";
-    const detalhes = document.createElement("a"); detalhes.href = "digimon-world-2.html"; detalhes.className = "primary-button"; detalhes.textContent = "VER PROJETO →"; detalhes.style.marginTop = "12px"; card.append(capa,status,nome,estado,detalhes); const grade = document.createElement("div"); grade.className = "console-grid"; adicionarJogosDoCatalogo("PlayStation", grade); catalogo.append(titulo,card,grade); catalogo.hidden = false; tela.hidden = true;
-  }
-
-  gamesButton.addEventListener('click', () => {
-
-    routes.hidden = !routes.hidden;
-
-    gamesButton.setAttribute(
-      'aria-expanded', String(!routes.hidden)
-    );
-
-    gamesButton.textContent = routes.hidden
-      ? 'JOGOS ▼'
-      : 'JOGOS ▲';
-
-  });
-
-  function showGroups(focusGroup) {
-    selectedGroup = null;
-    selectedConsole = null;
-    groupChoices.hidden = false;
-    groupConnector.hidden = false;
-    stepNav.hidden = true;
-    lista.hidden = true;
-    tela.hidden = true;
-    catalogo.hidden = true;
-    lista.replaceChildren();
-    categorias.forEach(c => c.setAttribute('aria-expanded', 'false'));
-    if (focusGroup) document.querySelector('[data-group="' + focusGroup + '"]').focus();
-  }
-
   function showConsoles(group, focusConsole) {
-    if (!grupos[group]) return;
-    selectedGroup = group;
-    selectedConsole = null;
-    groupChoices.hidden = true;
-    groupConnector.hidden = true;
-    stepNav.hidden = false;
-    stepTitle.textContent = groupTitles[group];
-    back.textContent = '← Voltar às categorias';
-    tela.hidden = true;
-    catalogo.hidden = true;
+    if(!selectedKind||selectedKind==='mods'||!grupos[group])return;
+    selectedGroup=group;selectedConsole=null;hideViews();
+    nav(kindTitles[selectedKind]+' · '+groupTitles[group],'← Voltar aos tipos de console');
     lista.replaceChildren();
-    categorias.forEach(c => c.setAttribute('aria-expanded', String(c.dataset.group === group)));
-
-    grupos[group].forEach(consoleNome => {
-      const botao = document.createElement('button');
-      botao.type = 'button';
-      botao.className = 'library-node';
-      botao.dataset.console = consoleNome;
-
-      const imagem = document.createElement('img');
-      imagem.src = sprites[consoleNome];
-      imagem.alt = '';
-      imagem.style.cssText = 'width:160px;max-width:100%;display:block;margin:0 auto 10px;image-rendering:pixelated;';
-
-      const titulo = document.createElement('span');
-      titulo.textContent = consoleNome;
-      botao.append(imagem, titulo);
-      botao.addEventListener('click', () => showConsole(consoleNome));
-      lista.appendChild(botao);
+    consoles(group).forEach(consoleNome=>{
+      const button=el('button','library-node');button.type='button';button.dataset.console=consoleNome;
+      const img=el('img');img.src=sprites[consoleNome];img.alt='';img.style.cssText='width:160px;max-width:100%;display:block;margin:0 auto 10px;image-rendering:pixelated;';
+      button.append(img,el('span','',consoleNome));button.addEventListener('click',()=>showConsole(consoleNome));lista.append(button);
     });
-
-    lista.hidden = false;
-    const focusTarget = Array.from(lista.querySelectorAll('button')).find(b => b.dataset.console === focusConsole);
-    (focusTarget || lista.querySelector('button'))?.focus({preventScroll:true});
+    lista.hidden=false;(Array.from(lista.querySelectorAll('button')).find(b=>b.dataset.console===focusConsole)||lista.querySelector('button'))?.focus({preventScroll:true});
   }
-
-  function showConsole(consoleNome, moveFocus = true) {
-    if (!selectedGroup || !grupos[selectedGroup].includes(consoleNome)) return;
-    selectedConsole = consoleNome;
-    lista.hidden = true;
-    stepTitle.textContent = '';
-    back.textContent = '← Voltar aos consoles';
-
-    if (consoleNome === 'WonderSwan') {
-      mostrarWonderSwan();
-    } else if (consoleNome === 'PlayStation') {
-      mostrarPlayStation();
-    } else {
-      mostrarCatalogo(consoleNome);
+  function cardOriginal(jogo) {
+    const card=el('a','library-node catalog-game');card.href='jogo.html?id='+encodeURIComponent(jogo.id);
+    const img=el('img');img.src=sprites[jogo.console];img.alt='';img.loading='lazy';
+    card.append(img,el('span','',jogo.titulo),el('small','','Ver ficha'));return card;
+  }
+  function cardPtbr(jogo) {
+    const card=el('a','library-node catalog-game');card.href='jogo.html?id='+encodeURIComponent(jogo.id);
+    const img=el('img');img.src=jogo.capa;img.alt='Capa de '+jogo.titulo;img.loading='lazy';img.style.cssText='width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;';
+    card.append(img,el('span','upcoming-label','PT-BR'),el('span','',jogo.titulo));return card;
+  }
+  function cardProjeto() {
+    const card=el('article','library-node library-upcoming');
+    const img=el('img');img.src='digimon-world-2-em-breve.webp';img.alt='Digimon World 2 — em breve em PT-BR';
+    const link=el('a','primary-button','VER PROJETO →');link.href='digimon-world-2.html';link.style.marginTop='12px';
+    card.append(img,el('span','upcoming-label','EM BREVE · PT-BR'),el('h3','','Digimon World 2'),el('p','','Projeto de tradução em preparação. Ainda não disponível.'),link);return card;
+  }
+  function showConsole(consoleNome,moveFocus=true) {
+    if(!selectedGroup||!consoles(selectedGroup).includes(consoleNome))return;
+    selectedConsole=consoleNome;hideViews();nav(kindTitles[selectedKind]+' · '+consoleNome,'← Voltar aos consoles');catalogo.replaceChildren();
+    if(selectedKind==='ptbr'&&consoleNome==='PlayStation')catalogo.append(cardProjeto());
+    else {
+      const grade=el('div','console-grid');
+      if(selectedKind==='ptbr')jogosWonderSwan.forEach(jogo=>grade.append(cardPtbr(jogo)));
+      else catalogoJogos.filter(jogo=>jogo.console===consoleNome).forEach(jogo=>grade.append(cardOriginal(jogo)));
+      catalogo.append(grade);
     }
-    if (moveFocus) back.focus({preventScroll:true});
+    catalogo.hidden=false;if(moveFocus)back.focus({preventScroll:true});
   }
-
-  categorias.forEach(categoria => {
-    categoria.addEventListener('click', () => showConsoles(categoria.dataset.group));
-  });
-
-  back.addEventListener('click', () => {
-    if (selectedConsole) {
-      showConsoles(selectedGroup, selectedConsole);
-    } else if (selectedGroup) {
-      showGroups(selectedGroup);
+  function showMods() {
+    if(!Array.isArray(catalogoMods)||!catalogoMods.length){
+      byId('consoleName').textContent='Mods de Digimon';byId('waitingHeading').textContent='Ainda não há mods cadastrados';
+      byId('waitingMessage').textContent='Esta seção vai reunir modificações de fãs, organizadas por plataforma e jogo.';
+      tela.hidden=false;return;
     }
-  });
-
-  // Preserve existing deep links from the home page and allow links to other consoles.
-  const requestedConsole = new URLSearchParams(location.search).get('console');
-  const requestedGroup = Object.keys(grupos).find(group => grupos[group].includes(requestedConsole));
-  if (requestedGroup) {
-    gamesButton.click();
-    showConsoles(requestedGroup);
-    showConsole(requestedConsole, false);
+    catalogo.replaceChildren();
+    const platforms=[...new Set(catalogoMods.map(m=>m.plataforma))];
+    platforms.forEach(platform=>{
+      catalogo.append(el('h2','mod-platform-heading',platform));
+      const grid=el('div','console-grid');
+      catalogoMods.filter(m=>m.plataforma===platform).forEach(m=>{
+        const card=el('article','library-node mod-card');
+        card.append(el('h3','',m.titulo),el('p','',m.jogo),el('p','',m.descricao));
+        if(m.autor)card.append(el('p','','Autor: '+m.autor));
+        try{const url=new URL(m.url);if(url.protocol==='https:'){const a=el('a','primary-button','VER PROJETO →');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}}catch(_){}
+        grid.append(card);
+      });catalogo.append(grid);
+    });
+    catalogo.hidden=false;
   }
-
+  kindButtons.forEach(b=>b.addEventListener('click',()=>showKind(b.dataset.kind)));
+  groupButtons.forEach(b=>b.addEventListener('click',()=>showConsoles(b.dataset.group)));
+  back.addEventListener('click',()=>{
+    if(selectedConsole)showConsoles(selectedGroup,selectedConsole);
+    else if(selectedGroup)showKind(selectedKind,selectedGroup);
+    else if(selectedKind)showKinds(selectedKind);
+  });
+  const params=new URLSearchParams(location.search), requestedConsole=params.get('console'), requestedKind=params.get('tipo');
+  const requestedGroup=Object.keys(grupos).find(g=>grupos[g].includes(requestedConsole));
+  if(requestedGroup){
+    const kind=requestedKind==='originais'?'originais':requestedKind==='ptbr'?'ptbr':(['WonderSwan','PlayStation'].includes(requestedConsole)?'ptbr':'originais');
+    showKind(kind);showConsoles(requestedGroup);showConsole(requestedConsole,false);
+  } else if(kindTitles[requestedKind])showKind(requestedKind);
+})();
 </script>
 
 

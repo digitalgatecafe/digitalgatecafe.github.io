@@ -231,6 +231,7 @@
       document.title = jogo.titulo + ' | Digital Gate Café';
 
       document.getElementById('gameTitle').textContent = jogo.titulo;
+      document.getElementById('backLibrary').href = 'biblioteca.html?tipo=ptbr&console=WonderSwan';
 
       document.getElementById('gameCover').src = jogo.capa;
 
@@ -263,7 +264,7 @@
       document.title = entrada.titulo + ' | Digital Gate Café';
       document.getElementById('gameTitle').textContent = entrada.titulo;
       document.getElementById('gamePlatform').textContent = entrada.console;
-      document.getElementById('backLibrary').href = 'biblioteca.html?console=' + encodeURIComponent(entrada.console);
+      document.getElementById('backLibrary').href = 'biblioteca.html?tipo=originais&console=' + encodeURIComponent(entrada.console);
       const img = document.getElementById('gameCover');
       img.src = spritesCatalogo[entrada.console];
       img.alt = 'Patamon com o console ' + entrada.console;
