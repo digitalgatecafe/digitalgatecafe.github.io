@@ -44,9 +44,8 @@
   art.append(img);
   if (destaque.credito) {
     img.title = 'Sprite: ' + destaque.credito;
-    const credit = make('small', 'weekly-digimon-credit', destaque.credito);
-    credit.style.cssText = 'font: 11px/1.2 system-ui, sans-serif; color:#355b4c; padding:1px 2px 3px; text-align:center;';
-    art.append(credit);
+    img.alt += ' — crédito do sprite: ' + destaque.credito;
+    art.title = img.title;
   }
   const copy = make('div', 'weekly-digimon-copy');
   const name = make('a', 'weekly-digimon-name', destaque.nome);

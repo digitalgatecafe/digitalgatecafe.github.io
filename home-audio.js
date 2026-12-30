@@ -26,5 +26,13 @@
     else { remember('off'); audio.pause(); }
   });
   sync();
-  if (preference() !== 'off') play();
+  if (preference() !== 'off') {
+    play();
+    // Se a reprodução inicial for bloqueada, a primeira interação a libera.
+    // O botão de som mantém prioridade e uma pausa explícita é respeitada.
+    document.addEventListener('click', (event) => {
+      if (button.contains(event.target) || preference() === 'off') return;
+      if (audio.paused && !audio.error) play();
+    }, {capture: true, once: true});
+  }
 })();
