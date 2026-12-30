@@ -360,7 +360,7 @@
   function el(tag, cls, txt) { const node=document.createElement(tag); if(cls)node.className=cls; if(txt)node.textContent=txt; return node; }
   function hideViews() { tipos.hidden=true; groupChoices.hidden=true; groupConnector.hidden=true; lista.hidden=true; tela.hidden=true; catalogo.hidden=true; }
   function nav(title,label) {stepNav.hidden=false;stepTitle.textContent=title;back.textContent=label;}
-  function consoles(group) { return grupos[group].filter(c => selectedKind !== 'ptbr' || c === 'WonderSwan' || c === 'PlayStation'); }
+  function consoles(group) { return grupos[group].filter(c => selectedKind !== 'ptbr' || c === 'WonderSwan' || c === 'PlayStation' || c === 'PlayStation 2'); }
   function showKinds(focusKind) {
     hideViews(); selectedKind=null;selectedGroup=null;selectedConsole=null;stepNav.hidden=true;tipos.hidden=false;
     if(focusKind)kindButtons.find(b=>b.dataset.kind===focusKind)?.focus({preventScroll:true});
@@ -396,16 +396,17 @@
     const img=el('img');img.src=jogo.capa;img.alt='Capa de '+jogo.titulo;img.loading='lazy';img.style.cssText='width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;';
     card.append(img,el('span','upcoming-label','PT-BR'),el('span','',jogo.titulo));return card;
   }
-  function cardProjeto() {
+  function cardProjeto(consoleNome) {
+    const numero = consoleNome === 'PlayStation 2' ? 4 : 2;
     const card=el('article','library-node library-upcoming');
-    const img=el('img');img.src='digimon-world-2-em-breve.webp';img.alt='Digimon World 2 — em breve em PT-BR';
-    const link=el('a','primary-button','VER PROJETO →');link.href='digimon-world-2.html';link.style.marginTop='12px';
-    card.append(img,el('span','upcoming-label','EM BREVE · PT-BR'),el('h3','','Digimon World 2'),el('p','','Projeto de tradução em preparação. Ainda não disponível.'),link);return card;
+    const img=el('img');img.src='digimon-world-'+numero+'-em-breve.webp';img.alt='Digimon World '+numero+' — em breve em PT-BR';
+    const link=el('a','primary-button','VER PROJETO →');link.href='digimon-world-'+numero+'.html';link.style.marginTop='12px';
+    card.append(img,el('span','upcoming-label','EM BREVE · PT-BR'),el('h3','','Digimon World '+numero),el('p','','Projeto de tradução em preparação. Ainda não disponível.'),link);return card;
   }
   function showConsole(consoleNome,moveFocus=true) {
     if(!selectedGroup||!consoles(selectedGroup).includes(consoleNome))return;
     selectedConsole=consoleNome;hideViews();nav(kindTitles[selectedKind]+' · '+consoleNome,'← Voltar aos consoles');catalogo.replaceChildren();
-    if(selectedKind==='ptbr'&&consoleNome==='PlayStation')catalogo.append(cardProjeto());
+    if(selectedKind==='ptbr'&&selectedGroup==='mesa')catalogo.append(cardProjeto(consoleNome));
     else {
       const grade=el('div','console-grid');
       if(selectedKind==='ptbr')jogosWonderSwan.forEach(jogo=>grade.append(cardPtbr(jogo)));

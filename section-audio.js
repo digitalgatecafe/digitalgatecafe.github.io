@@ -1,15 +1,14 @@
 (() => {
-  // Preencher com os caminhos locais dos arquivos enviados pelo criador.
   const tracks = {
-    perfil: '',     // Sanctuary Theme
-    biblioteca: '', // Theme of Leomon
-    guias: ''       // Tournament Championship Theme
+    perfil: '/audio/sanctuary.mp3',     // Sanctuary Theme
+    biblioteca: '/audio/leomon.mp3', // Theme of Leomon
+    guias: '/audio/tournament.mp3'       // Tournament Championship Theme
   };
   function section(url) {
     if (url.origin !== location.origin) return;
     const page = url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
     if (page === '/sobre') return 'perfil';
-    if (['/biblioteca','/jogo','/digimon-world-2'].includes(page)) return 'biblioteca';
+    if (['/biblioteca','/jogo','/digimon-world-2','/digimon-world-4'].includes(page)) return 'biblioteca';
     if (page === '/guias' || /^\/guia-[\w-]+$/.test(page)) return 'guias';
   }
   const group = section(new URL(location.href));
@@ -76,7 +75,10 @@
       document.head.querySelectorAll('style[data-section],link[href^="css/comunidade.css"]').forEach(n => n.remove());
       for (const style of page.head.querySelectorAll('style[data-section],link[href^="css/comunidade.css"]')) document.head.append(style);
       document.title = page.title;
-      document.querySelector('main').replaceWith(document.importNode(main,true));
+      const next = document.importNode(main,true);
+      const nav = document.querySelector('main .route-tree');
+      if (nav && next.querySelector('.route-tree')) next.querySelector('.route-tree').replaceWith(nav);
+      document.querySelector('main').replaceWith(next);
       const init = page.querySelector('script[data-section]');
       if (init) {
         const node = document.createElement('script');
@@ -98,7 +100,7 @@
     const link = e.target.closest('a[href]');
     if (!link || link.target || link.hasAttribute('download') || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const url = new URL(link.href);
-    if (section(url) !== group || url.hash) return;
+    if (section(url) !== group || url.hash || link.getAttribute('href').startsWith('#')) return;
     e.preventDefault();
     navigate(url,false);
   });

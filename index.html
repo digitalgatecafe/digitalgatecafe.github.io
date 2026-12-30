@@ -5,6 +5,12 @@
 .home-audio-toggle:focus-visible{outline:3px solid #716298;outline-offset:3px;}
 .home-audio-toggle[aria-pressed="true"]{background:#a9d2a0;}
 .home-audio-toggle[hidden]{display:none;}
+
+.project-picker:not([hidden]){display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.project-picker button{border:2px solid #315945;background:#fffdf1;color:#244233;font:bold 15px system-ui;padding:7px 10px;cursor:pointer;border-radius:5px}
+.project-picker button[aria-pressed=true]{background:#224736;color:white}
+.project-picker button:last-child{margin-left:auto;min-width:38px}
+.project-picker button:focus-visible{outline:3px solid #72539e;outline-offset:2px}
 </style></head>
 <body>
 <header class="site-header">
@@ -130,14 +136,18 @@
           <p><strong>Traduções PT-BR: Mestre Tyranomon (MasterTyranomon).</strong></p>
           <a href="noticia-wonderswan-ptbr.html" class="primary-button">LER MATÉRIA →</a>
         </div>
-      </article><article class="content-card">
-
+      </article><article class="content-card" id="projects" aria-label="Traduções em breve">
           <div class="next-project-cover"><img src="digimon-world-2-em-breve.webp" alt="Capa de Digimon World 2 — em breve em português brasileiro" loading="lazy"></div>
 
           <div class="card-content">
-            <span class="category">Próximo projeto · Em breve</span>
+            <span class="category">Em breve · Traduções</span>
+            <div class="project-picker" role="group" aria-label="Escolher projeto" hidden>
+              <button type="button" aria-pressed="true">World 2</button>
+              <button type="button" aria-pressed="false">World 4</button>
+              <button type="button" aria-label="Pausar troca automática">Ⅱ</button>
+            </div>
             <h3>Digimon World 2 — PT-BR</h3>
-            <p>Nosso próximo projeto de tradução para PlayStation.</p>
+            <p>Tradução em andamento para PlayStation.</p>
             <a href="digimon-world-2.html" class="primary-button">VER PROJETO →</a>
           </div>
 
@@ -161,5 +171,6 @@
 <script src="portal.js" defer></script>
 <script src="digimon-da-semana.js?v=2" defer></script>
 <script src="home-audio.js?v=2" defer></script>
+<script src="projetos.js" defer></script>
 </body>
 </html>
