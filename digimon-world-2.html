@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Digimon World 2 — Em breve PT-BR | Digital Gate Café</title>
+
+  <link rel="stylesheet" href="css/style.css?v=8">
+
+  <style>
+    [hidden] { display: none !important; }
+    .game-page { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.7; color: #383a36; }
+    .game-page h1, .game-page h2, .game-page h3, .game-page button, .game-page .primary-button { font-family: inherit; font-weight: 700; }
+    .game-page .primary-button { font-size: 15px; }
+    .game-details { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); align-items: start; gap: clamp(20px, 4vw, 38px); margin-top: 28px; }
+    .game-sidebar { width: 100%; min-width: 0; }
+    .game-cover { display: block; width: 100%; height: auto; border: 3px solid #77639c; }
+    .game-info { min-width: 0; }
+    .game-info h1 { color: #193d34; font-size: clamp(25px, 3.5vw, 36px); line-height: 1.2; margin: 8px 0 16px; }
+    .game-platform { color: #36665b; font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .game-info p { margin: 6px 0; }
+    .game-synopsis { border-left: 3px solid #77639c; padding: 0 0 0 16px; margin: 24px 0 18px; }
+    .game-synopsis h2, .game-story h2 { color: #193d34; font-size: 20px; line-height: 1.3; margin: 0 0 12px; }
+    .game-synopsis p { max-width: 72ch; }
+    .game-story { margin-top: 28px; padding: clamp(16px, 4vw, 28px); background: #fff; border: 2px solid #a9cfa0; }
+    .game-story h2:not(:first-child) { margin-top: 24px; }
+    .game-story ul { padding-left: 22px; }
+    .game-story li { margin: 8px 0; }
+    .game-story p { margin: 10px 0; }
+    .download-button { display: inline-block; margin-top: 10px; padding: 14px 28px; background: #a9cfa0; color: #193d34; border: 4px double #e2f1d5; text-decoration: none; font-size: 17px; font-weight: 700; transition: .2s ease; }
+    .download-button:hover { background: #c5dfb9; transform: translateY(-2px); }
+    .game-page .community-panel h2 { font-size: 21px; }
+    .game-page .community-panel h3 { font-size: 18px; }
+    .game-page .community-panel .feedback-note, .game-page .community-panel .comment-entry time { font-size: 13px; }
+    .game-page .rating-card { padding: 14px 10px; margin-top: 12px; width: 100%; text-align: center; }
+    .game-page .rating-card h2 { font-size: 16px; line-height: 1.3; margin: 0 0 6px; }
+    .game-page .rating-card .rating-summary { font-size: 14px; margin: 6px 0; line-height: 1.35; }
+    .game-page .rating-card fieldset { border: 0; padding: 0; margin: 10px 0; }
+    .game-page .rating-card legend { font-size: 12px; width: 100%; margin-bottom: 6px; }
+    .game-page .rating-card .rating-choices { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 3px; }
+    .game-page .rating-card .rating-option { min-width: 0; display: block; }
+    .game-page .rating-card .rating-option span { min-width: 0; width: 100%; padding: 8px 0; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+    .game-page .rating-card button { display: block; width: 100%; padding: 8px 4px; font-size: 14px; margin-top: 8px; }
+    .game-page .rating-card .feedback-note { font-size: 11px; line-height: 1.4; margin: 7px 0 0; }
+    .game-page .rating-card [role="status"] { font-size: 12px; margin: 5px 0 0; }
+    .game-page .rating-card [role="status"]:empty { display: none; }
+    @media (max-width: 650px) {
+      .game-details { grid-template-columns: 1fr; }
+      .game-sidebar { max-width: 280px; margin-inline: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .download-button { transition: none; }
+    }
+    .dw2-status {background:#e2edd7;border:2px solid #53765f;color:#193d34;margin:18px 0;padding:14px 16px;}
+    .dw2-status strong {letter-spacing:.06em;}
+    .dw2-spoilers {border:2px solid #77639c;background:#f6f2fc;padding:16px;margin:24px 0;}
+    .dw2-spoilers summary {cursor:pointer;font-weight:700;color:#3b315f;}
+    .dw2-spoilers h3 {color:#193d34;margin:20px 0 5px;font-size:18px;}
+    .dw2-references {font-size:14px;}
+  </style>
+
+  <link rel="icon" type="image/png" href="patamon.png">
+</head>
+
+<body>
+
+  <header class="site-header">
+  <a href="index.html" class="logo pixel-cafe-logo" aria-label="Digital Gate Café — início">
+    <span class="pixel-mug" aria-hidden="true"><i class="pixel-steam"></i><i class="pixel-cup"></i><i class="pixel-handle"></i><i class="pixel-saucer"></i></span>
+    <span class="pixel-wordmark"><span class="pixel-brand-kicker">DIGIMON</span><span class="pixel-brand-main">DIGITAL GATE</span><span class="pixel-brand-cafe">CAFÉ <i aria-hidden="true"></i></span></span>
+  </a>
+</header>
+
+  <main>
+<nav class="route-tree" aria-label="Rotas do portal">
+
+      <button
+        class="route-root"
+        id="gateButton"
+        type="button"
+        aria-expanded="false"
+        aria-controls="gateRoutes">
+
+        <span id="gateLabel">
+          ABRIR DIGITAL GATE
+        </span>
+
+        <span class="gate-arrow" aria-hidden="true">▼</span>
+
+      </button>
+
+      <div
+        class="route-reveal"
+        id="gateRoutes"
+        aria-hidden="true"
+        inert>
+
+        <div class="route-reveal-inner">
+
+          <div class="route-branches">
+
+            <a class="route-node" href="noticias.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-news"
+                alt="">
+
+              <span>NOTÍCIAS</span>
+
+            </a>
+
+            <a class="route-node" href="biblioteca.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-library"
+                alt="">
+
+              <span>BIBLIOTECA</span>
+
+            </a>
+
+            <a class="route-node" href="sobre.html">
+
+              <img
+                src="digivice.webp"
+                class="digivice-sprite digivice-about"
+                alt="">
+
+              <span>SOBRE</span>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </nav>
+
+    <section class="section game-page">
+  <a href="biblioteca.html?console=PlayStation" class="primary-button">← Voltar à biblioteca PlayStation</a>
+  <div class="game-details">
+    <aside class="game-sidebar" aria-label="Capa do jogo">
+      <img class="game-cover" src="digimon-world-2-em-breve.webp" alt="Capa de Digimon World 2 — projeto de tradução em breve">
+    </aside>
+    <div class="game-info">
+      <span class="game-platform">PlayStation · RPG</span>
+      <h1>Digimon World 2</h1>
+      <p><strong>Desenvolvedora e publicadora:</strong> Bandai</p>
+      <p><strong>Lançamento original:</strong> 27 de julho de 2000 (Japão)</p>
+      <p><strong>Projeto de tradução:</strong> Mestre Tyranomon (MasterTyranomon)</p>
+      <div class="dw2-status"><strong>EM BREVE · PT-BR</strong><p>Tradução em preparação. Ainda não há uma versão disponível para download.</p></div>
+      <section class="game-synopsis">
+        <h2>Sinopse da história (sem spoilers)</h2>
+        <p>No coração do Continente Directory, humanos e Digimon convivem em uma cidade que serve de refúgio contra os perigos do Mundo Digital: Digital City. A paz, porém, começa a ruir quando Digimon selvagens se tornam mais agressivos e ameaçam os habitantes da região.</p>
+        <p>Akira, um jovem aspirante a treinador, acaba de concluir seu treinamento e pode ingressar em uma das três equipes encarregadas da defesa da cidade: Black Sword, Gold Hawks ou Blue Falcon. Com seu primeiro parceiro e o veículo DigiBeetle, ele parte para investigar masmorras conhecidas como Domains, onde deverá enfrentar criaturas hostis, resgatar aliados e superar armadilhas.</p>
+        <p>O que parecia uma missão de proteção transforma-se em uma investigação muito maior quando os Blood Knights, uma organização rebelde liderada por Crimson, voltam a representar uma ameaça. Uma revolta antiga, criaturas poderosas e os segredos da própria origem do Mundo Digital levam Akira a descobrir que o destino de Digital City está ligado a um mistério muito maior do que ele imaginava.</p>
+      </section>
+    </div>
+  </div>
+  <article class="game-story">
+    <h2>Como é jogar Digimon World 2?</h2>
+    <p>Diferente do primeiro Digimon World, este título assume a estrutura de um RPG de exploração de masmorras. O jogador organiza uma equipe de até três Digimon, participa de batalhas por turnos e utiliza o DigiBeetle para navegar por corredores, encontrar itens e superar obstáculos.</p>
+    <ul>
+      <li>Três equipes de Guard Tamers, com parceiros iniciais e especialidades diferentes.</li>
+      <li>Exploração de Domains, com vários andares, armadilhas e gerenciamento dos recursos do DigiBeetle.</li>
+      <li>Recrutamento de Digimon, evolução e DNA Digivolution, ampliando as possibilidades de formação da equipe.</li>
+      <li>Batalhas estratégicas em grupo, com técnicas, atributos e gerenciamento de pontos de vida e energia.</li>
+    </ul>
+    <details class="dw2-spoilers">
+      <summary>História completa — revelar spoilers do final</summary>
+      <h3>O retorno dos Blood Knights</h3>
+      <p>Depois das primeiras missões como Guard Tamer, Akira descobre que o grupo responsável por uma antiga revolta em Digital City está novamente em atividade. Crimson, um ex-treinador da cidade, escapou no passado e reuniu seguidores para desafiar a ordem estabelecida. Akira combate seus oficiais, frustra a ameaça contra a cidade e segue a trilha de Crimson até File Island.</p>
+      <h3>Os generais do caos</h3>
+      <p>Na ilha, Akira ajuda Jijimon e descobre a ligação de Crimson com os Chaos Generals. Para avançar, enfrenta versões caóticas de WarGreymon, MetalSeadramon e Piedmon, obtendo os anéis que abrem caminho para os próximos confrontos. A investigação culmina na luta contra Chaos Lord e na busca pelo líder dos Blood Knights, que procura alcançar uma forma de evolução superior.</p>
+      <h3>A verdade sobre GAIA</h3>
+      <p>A misteriosa Esteena ajuda a esclarecer o que está por trás dos acontecimentos. O Mundo Digital é uma simulação criada para estudar a evolução de seres digitais, e GAIA, a inteligência artificial por trás do projeto, passou a conduzir seus próprios experimentos. Crimson tornou-se parte desse processo, obcecado pelo poder e pela evolução definitiva.</p>
+      <h3>O destino do Mundo Digital</h3>
+      <p>Akira enfrenta a transformação final de Crimson e descobre que GAIA deseja ir além dos limites do próprio universo virtual. Na batalha decisiva, ele derrota a inteligência artificial e põe fim à ameaça. Os responsáveis humanos pelo projeto revelam a ligação entre a simulação e o mundo real, agradecem a Akira por libertá-los de sua longa suspensão e assumem o compromisso de reconstruir um Mundo Digital mais seguro.</p>
+    </details>
+    <h2>Sobre a tradução</h2>
+    <p>Este é o próximo projeto de localização para português brasileiro anunciado pelo Digital Gate Café. A página será atualizada quando houver novidades. Não foi anunciada uma data de lançamento.</p>
+    <p class="dw2-references"><strong>Referências:</strong> <a href="https://wikimon.net/Digimon_World_2" target="_blank" rel="noopener noreferrer">Wikimon — Digimon World 2</a> · <a href="https://en.wikipedia.org/wiki/Digimon_World_2" target="_blank" rel="noopener noreferrer">Wikipedia — enredo e jogabilidade</a>.</p>
+  </article>
+</section>
+  </main>
+
+  <footer class="site-footer">
+
+    <p>Digimon Digital Gate Café © 2026</p>
+
+    <p>Feito com carinho no mundo digital. ☕</p>
+
+  <div class="visitor-counter" style="margin:12px auto 0;display:grid;justify-items:center;gap:4px;">
+      <img src="https://hits.sh/digitalgatecafe.github.io.svg?style=flat-square&amp;label=Acessos%20ao%20caf%C3%A9&amp;color=48745b&amp;labelColor=6252a2" alt="Contador de acessos ao Digital Gate Café" referrerpolicy="no-referrer" style="display:block;height:24px;max-width:100%;width:auto;">
+      <small style="font-family:system-ui,sans-serif;font-size:11px;color:#d8dedf;">Visualizações de páginas · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer" style="color:#bee4aa;">Privacidade</a></small>
+    </div>
+  </footer>
+
+<script src="portal.js" defer></script>
+</body>
+
+</html>

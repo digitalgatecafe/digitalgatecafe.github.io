@@ -448,7 +448,7 @@
     const nome = document.createElement("h3"); nome.textContent = "Digimon World 2";
     const status = document.createElement("span"); status.className = "upcoming-label"; status.textContent = "EM BREVE · PT-BR";
     const estado = document.createElement("p"); estado.textContent = "Projeto de tradução em preparação. Ainda não disponível.";
-    card.append(capa,status,nome,estado); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
+    const detalhes = document.createElement("a"); detalhes.href = "digimon-world-2.html"; detalhes.className = "primary-button"; detalhes.textContent = "VER PROJETO →"; detalhes.style.marginTop = "12px"; card.append(capa,status,nome,estado,detalhes); catalogo.append(titulo,card); catalogo.hidden = false; tela.hidden = true;
   }
 
   gamesButton.addEventListener('click', () => {
