@@ -1,5 +1,11 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="icon" type="image/png" href="patamon.png"></head>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="icon" type="image/png" href="patamon.png"><style>
+.home-audio-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 12px;background:#d8e9bd;color:#193d34;border:2px solid #52765e;box-shadow:2px 2px 0 #28344b;font:400 20px/1.05 'VT323',monospace;cursor:pointer;}
+.home-audio-toggle:hover{background:#fff0cf;}
+.home-audio-toggle:focus-visible{outline:3px solid #716298;outline-offset:3px;}
+.home-audio-toggle[aria-pressed="true"]{background:#a9d2a0;}
+.home-audio-toggle[hidden]{display:none;}
+</style></head>
 <body>
 <header class="site-header">
   <a href="index.html" class="logo pixel-cafe-logo" aria-label="Digital Gate Café — início">
@@ -98,6 +104,8 @@
           histórias e jogos de Digimon.
         </p>
 
+        <button type="button" id="homeAudioToggle" class="home-audio-toggle" aria-pressed="false" title="Interior — Koji Yamada, Digimon World DS"><span aria-hidden="true">♫</span><span id="homeAudioLabel">Ligar som</span></button>
+        <audio id="homeAudio" src="audio/interior.mp3" preload="none" loop></audio>
       </div>
 
       <div class="hero-mascot">
@@ -152,5 +160,6 @@
   </footer>
 <script src="portal.js" defer></script>
 <script src="digimon-da-semana.js?v=1" defer></script>
+<script src="home-audio.js" defer></script>
 </body>
 </html>
