@@ -59,6 +59,20 @@
     @media(prefers-reduced-motion:reduce) {
       .feature-covers img { transition: none; }
     }
+  
+    /* Retrato do administrador */
+    .creator-profile { display:grid; grid-template-columns: minmax(0, 250px) minmax(0,1fr); gap:clamp(24px,5vw,48px); align-items:center; text-align:left; }
+    .creator-portrait { width:100%; max-width:250px; margin:0 auto; }
+    .creator-frame { position:relative; padding:12px; background:#211a3a; border:4px solid #8270a6; box-shadow:inset 0 0 0 3px #10162c, 5px 5px 0 #253048; }
+    .creator-frame-inner { display:flex; justify-content:center; align-items:center; aspect-ratio:1/1.1; background:#10162c; border:2px solid #577c73; padding:10px; background-image:linear-gradient(45deg,#17223d 25%,transparent 25%,transparent 75%,#17223d 75%),linear-gradient(45deg,#17223d 25%,transparent 25%,transparent 75%,#17223d 75%); background-position:0 0,8px 8px; background-size:16px 16px; }
+    .creator-frame-inner img { display:block; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+    .creator-tag { font-family:'Jersey 10',sans-serif; color:#d7ebcf; background:#10162c; border:2px solid #577c73; text-align:center; font-size:22px; padding:6px 5px; margin-top:8px; }
+    .creator-copy h2 { font-size:clamp(32px,4.5vw,48px); color:#193d34; line-height:1.1; margin:6px 0 16px; }
+    .creator-copy .eyebrow { color:#477c73; }
+    .creator-copy p { font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif; font-size:16px; line-height:1.75; margin:0 0 14px; color:#493c38; max-width:70ch; }
+    .creator-copy .creator-welcome { color:#193d34; font-weight:700; margin-bottom:0; }
+    @media (max-width:680px) { .creator-profile { grid-template-columns:1fr; } .creator-portrait { max-width:200px; } }
+
   </style>
 
   <link rel="icon" type="image/png" href="patamon.png">
@@ -286,15 +300,23 @@
 
     <!-- SOBRE -->
 
-    <section class="section about" id="sobre">
-
-      <h2>Mais que jogos. Uma história digital.</h2>
-
-      <p>
-        O Digital Gate Café é um espaço dedicado à preservação,
-        descoberta e celebração dos jogos da franquia Digimon.
-      </p>
-
+    <section class="section about creator-profile" id="sobre" aria-labelledby="creatorName">
+      <figure class="creator-portrait">
+        <div class="creator-frame">
+          <div class="creator-frame-inner">
+            <img src="mestre-tyranomon.webp" alt="Avatar do Mestre Tyranomon, em uma moldura de pixel art" loading="lazy" width="640" height="720">
+          </div>
+          <figcaption class="creator-tag">MESTRE TYRANOMON</figcaption>
+        </div>
+      </figure>
+      <div class="creator-copy">
+        <span class="eyebrow">SOBRE O CRIADOR</span>
+        <h2 id="creatorName">Olá, eu sou o Mestre Tyranomon!</h2>
+        <p>Tenho 27 anos e sou um apaixonado por Digimon. A franquia sempre pareceu fazer parte da minha vida, seja nas aventuras que acompanhei, nos jogos que me marcaram ou nas memórias que guardo com tanto carinho.</p>
+        <p>O Digital Gate Café nasceu dessa paixão. Quero reunir e organizar projetos e jogos feitos ou traduzidos por fãs, compartilhar nossas descobertas e ajudar a preservar cada pedacinho dessa história. Acredito que, com a dedicação da comunidade, a franquia que tanto amo terá uma vida ainda mais longa.</p>
+        <p>Aqui, cada tradução, cada jogo e cada visita é um convite para celebrar o Mundo Digital juntos. Prepare sua xícara, escolha sua próxima aventura e fique à vontade.</p>
+        <p class="creator-welcome">Sejam bem-vindos ao café mais amado do Digimundo! ☕</p>
+      </div>
     </section>
 
   </main>
@@ -307,6 +329,10 @@
 
     <p>Feito com carinho no mundo digital. ☕</p>
 
+  <div class="visitor-counter" style="margin:12px auto 0;display:grid;justify-items:center;gap:4px;">
+      <img src="https://hits.sh/digitalgatecafe.github.io.svg?style=flat-square&amp;label=Acessos%20ao%20caf%C3%A9&amp;color=48745b&amp;labelColor=6252a2" alt="Contador de acessos ao Digital Gate Café" referrerpolicy="no-referrer" style="display:block;height:24px;max-width:100%;width:auto;">
+      <small style="font-family:system-ui,sans-serif;font-size:11px;color:#d8dedf;">Visualizações de páginas · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer" style="color:#bee4aa;">Privacidade</a></small>
+    </div>
   </footer>
 
   <!-- CONTROLE DO DIGITAL GATE -->
