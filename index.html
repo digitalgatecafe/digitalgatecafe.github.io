@@ -172,5 +172,24 @@
 <script src="digimon-da-semana.js?v=2" defer></script>
 <script src="home-audio.js?v=2" defer></script>
 <script src="projetos.js" defer></script>
+<audio id="giftChime" src="audio/presente.mp3" preload="auto"></audio>
+<script>
+(() => {
+  const chime = document.getElementById('giftChime');
+  const dialog = document.getElementById('yearGift');
+  chime.volume = 0.55;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('giftButton').addEventListener('click', playGift);
+  });
+  function playGift() {
+    if (!dialog.open) return;
+    try {
+      if (sessionStorage.getItem('digitalgatecafe-home-audio') === 'off') return;
+    } catch {}
+    chime.currentTime = 0;
+    chime.play().catch(() => {});
+  }
+})();
+</script>
 </body>
 </html>
