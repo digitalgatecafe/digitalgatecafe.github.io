@@ -20,3 +20,21 @@
 .community-panel .comment-entry p { white-space:pre-wrap; }
 .community-panel .comment-entry time { color:#becbd8; font-size:18px; }
 .community-panel .rating-summary { color:#f0dc9a; font-size:24px; }
+
+/* Ranking semanal, alinhado às cores e tipografia dos destaques. */
+.weekly-games { margin-top: 28px; padding: clamp(14px,3vw,24px); background:#e2edd7; border:2px solid #52765e; border-radius:12px; box-shadow:0 4px 0 #b4c8ac; }
+.weekly-games h3 { color:#193d34; font-size:clamp(26px,4vw,34px); line-height:1.1; }
+.weekly-games-period { margin:6px 0 12px; font-size:18px; color:#395749; }
+.weekly-games [data-weekly-status] { margin:8px 0; }
+.weekly-games-grid { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.weekly-games-grid[hidden] { display:none; }
+.weekly-games-grid li { min-width:0; }
+.weekly-game { display:flex; align-items:center; gap:12px; height:100%; padding:10px; background:#fffdf5; border:2px solid #52765e; text-decoration:none; color:#193d34; border-radius:8px; }
+.weekly-game:hover { background:#f8f0cf; }
+.weekly-game:focus-visible { outline:3px solid #6252a2; outline-offset:2px; }
+.weekly-game img { width:72px; height:92px; object-fit:contain; flex-shrink:0; background:#e2edd7; border-radius:4px; }
+.weekly-game-info { display:grid; gap:4px; min-width:0; }
+.weekly-game-position { font-size:17px; color:#6252a2; line-height:1; }
+.weekly-game-title { font-family:'Jersey 10',sans-serif; font-size:clamp(19px,2.5vw,24px); line-height:1.05; overflow-wrap:anywhere; }
+.weekly-game-score { font-size:18px; line-height:1.2; color:#395749; }
+@media (max-width:900px) { .weekly-games-grid { grid-template-columns:1fr; } .weekly-game img { width:60px; height:76px; } }

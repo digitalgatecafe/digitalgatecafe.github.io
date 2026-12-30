@@ -226,6 +226,15 @@
 
     const entrada = catalogoJogos.find(item => item.id === id);
 
+    function enableGameFeedback(gameId) {
+      const feedback = document.getElementById('gameFeedback');
+      feedback.dataset.feedback = gameId;
+      feedback.dataset.rating = 'true';
+      feedback.dataset.ratingTarget = 'gameRating';
+      feedback.hidden = false;
+      document.getElementById('gameRating').hidden = false;
+    }
+
     if (jogo) {
 
       document.title = jogo.titulo + ' | Digital Gate Café';
@@ -254,11 +263,7 @@
         document.getElementById('gameSynopsisBlock').hidden = false;
         document.getElementById('gameStory').hidden = false;
       }
-      const feedback = document.getElementById('gameFeedback');
-      feedback.dataset.feedback = jogo.id;
-      feedback.dataset.rating = 'true';
-      feedback.dataset.ratingTarget = 'gameRating';
-      feedback.hidden = false;
+      enableGameFeedback(jogo.id);
 
     } else if (entrada) {
       document.title = entrada.titulo + ' | Digital Gate Café';
@@ -284,7 +289,7 @@
         : 'Confira os idiomas disponíveis na página do jogo.';
       document.getElementById('catalogNote').hidden = false;
       document.getElementById('gameDetails').hidden = false;
-      document.getElementById('gameRating').hidden = true;
+      enableGameFeedback(entrada.id);
     } else {
 
       document.getElementById('gameError').hidden = false;
@@ -293,7 +298,7 @@
 
   </script>
 
-  <script src="comunidade.js?v=2"></script>
+  <script src="comunidade.js?v=3"></script>
 <script src="portal.js" defer></script>
 <script src="digimon-da-semana.js?v=1" defer></script>
 <script src="section-audio.js" defer></script>

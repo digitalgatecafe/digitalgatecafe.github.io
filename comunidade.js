@@ -13,18 +13,90 @@
   const link = (text, href) => {
     const el = make('a', text); el.href = href; el.target = '_blank'; el.rel = 'noopener noreferrer'; return el;
   };
-  async function getIssues() {
+  async function getIssues(since = null) {
     const all = [];
     for (let page = 1; page <= 10; page++) {
-      const res = await fetch(api + '?state=open&sort=created&direction=desc&per_page=100&page=' + page, {headers: {'Accept':'application/vnd.github+json'}});
+      const params = new URLSearchParams({state:'open',sort:'created',direction:'desc',per_page:'100',page:String(page)});
+      if (since !== null) params.set('since', new Date(since).toISOString());
+      const res = await fetch(api + '?' + params, {headers: {'Accept':'application/vnd.github+json'}});
       if (!res.ok) throw new Error('GitHub indisponível');
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error('Resposta inválida');
       all.push(...data);
-      if (data.length < 100) return {all, partial:false};
+      if (data.length < 100 || (since !== null && data.some(i => Date.parse(i.created_at) < since))) return {all, partial:false};
     }
     return {all, partial:true};
   }
+  const isPublication = i => !i.pull_request && typeof i.body === 'string' && i.user && typeof i.user.login === 'string' && i.user.login;
+  const readRating = i => i.body.match(/^Nota: ([0-5])\/5(?:\r?\n|$)/);
+  function average(values) {
+    return values.length ? values.reduce((a,b)=>a+b,0)/values.length : null;
+  }
+  const formatScore = (avg,count) => '★ ' + avg.toFixed(1).replace('.',',') + ' / 5 · ' + count + (count === 1 ? ' voto' : ' votos');
+
+  // A semana corrente começa na segunda-feira à meia-noite, em Brasília (UTC−3).
+  function weekStart(now = Date.now()) {
+    const offset = 3 * 60 * 60 * 1000;
+    const local = new Date(now - offset);
+    local.setUTCHours(0,0,0,0);
+    local.setUTCDate(local.getUTCDate() - (local.getUTCDay() + 6) % 7);
+    return local.getTime() + offset;
+  }
+
+  function weeklyRanking(all, games, start, now) {
+    const byId = new Map(games.map(game => ['[DGC] ' + game.id, {game, votes:new Map()}]));
+    // O voto mais recente de cada perfil em cada jogo é o válido, inclusive nota zero.
+    const sorted = all.slice().sort((a,b) => Date.parse(b.created_at) - Date.parse(a.created_at) || b.number - a.number);
+    for (const i of sorted) {
+      const created = Date.parse(i.created_at);
+      if (!isPublication(i) || !Number.isFinite(created) || created < start || created > now) continue;
+      const entry = byId.get(i.title);
+      if (!entry) continue;
+      const match = readRating(i);
+      const user = i.user.login.toLowerCase();
+      if (match && !entry.votes.has(user)) entry.votes.set(user,Number(match[1]));
+    }
+    return [...byId.values()]
+      .filter(entry => entry.votes.size > 0)
+      .map(({game,votes}) => ({...game,count:votes.size,avg:average([...votes.values()])}))
+      .sort((a,b) => b.count-a.count || b.avg-a.avg || a.titulo.localeCompare(b.titulo,'pt-BR'))
+      .slice(0,3);
+  }
+
+  function initWeekly(panel) {
+    const list = panel.querySelector('[data-weekly-list]');
+    const status = panel.querySelector('[data-weekly-status]');
+    const games = [
+      ...jogosWonderSwan.map(game => ({id:game.id,titulo:game.titulo,capa:game.capa,href:'jogo.html?id='+encodeURIComponent(game.id)})),
+      ...catalogoJogos.map(game => ({id:game.id,titulo:game.titulo,capa:'capas/'+game.id+'.webp',href:'jogo.html?id='+encodeURIComponent(game.id)})),
+      {id:'digimon-world-2',titulo:'Digimon World 2',capa:'digimon-world-2-em-breve.webp',href:'digimon-world-2.html'}
+    ];
+    // World 4 tem uma ficha original e um projeto PT-BR; ambos usam o mesmo ID.
+    const now = Date.now();
+    const start = weekStart(now);
+    getIssues(start).then(({all,partial}) => {
+      if (partial) throw new Error('Ranking incompleto');
+      const ranked = weeklyRanking(all,games,start,now);
+      if (!ranked.length) {
+        status.textContent = 'Ainda não há votos nesta semana. Explore a biblioteca e seja o primeiro a avaliar um jogo!';
+        return;
+      }
+      status.textContent = ranked.length < 3 ? 'O ranking será preenchido conforme novos jogos receberem votos.' : '';
+      status.hidden = ranked.length === 3;
+      for (const [index,game] of ranked.entries()) {
+        const item = make('li');
+        const card = make('a',null,'weekly-game'); card.href = game.href;
+        const cover = make('img'); cover.src = game.capa; cover.alt = ''; cover.loading = 'lazy';
+        const info = make('div',null,'weekly-game-info');
+        info.append(make('span',(index+1)+'º lugar','weekly-game-position'),make('strong',game.titulo,'weekly-game-title'),make('span',formatScore(game.avg,game.count),'weekly-game-score'));
+        card.append(cover,info); item.append(card); list.append(item);
+      }
+      list.hidden = false;
+    }).catch(() => {
+      status.textContent = 'Não foi possível carregar o ranking agora. Tente novamente mais tarde.';
+    });
+  }
+
   function init(panel) {
     const id = panel.dataset.feedback;
     const ratingEnabled = panel.dataset.rating === 'true';
@@ -85,19 +157,19 @@
     list.append(make('p','Carregando comentários…'));
     panel.append(list, link('Ver publicações no GitHub', issueList));
     getIssues().then(({all,partial}) => {
-      const items = all.filter(i => !i.pull_request && i.title === title && typeof i.body === 'string' && i.user && i.user.login);
+      const items = all.filter(i => isPublication(i) && i.title === title);
       const votes = new Map();
       const comments = [];
       for (const i of items) {
-        const match = i.body.match(/^Nota: ([0-5])\/5(?:\r?\n|$)/);
+        const match = readRating(i);
         const marker = i.body.match(/(?:^|\n)Comentário:\r?\n([\s\S]*)$/);
         if (ratingEnabled && match && !votes.has(i.user.login.toLowerCase())) votes.set(i.user.login.toLowerCase(), Number(match[1]));
         if (marker && marker[1].trim()) comments.push({issue:i,message:marker[1].trim(),rating:match ? Number(match[1]) : null});
       }
       if (ratingEnabled) {
         const values = [...votes.values()];
-        const avg = values.length ? (values.reduce((a,b)=>a+b,0)/values.length).toFixed(1).replace('.',',') : null;
-        score.textContent = avg === null ? 'Ainda sem avaliações.' : '★ ' + avg + ' / 5 · ' + values.length + (values.length === 1 ? ' voto' : ' votos');
+        const avg = average(values);
+        score.textContent = avg === null ? 'Ainda sem avaliações.' : formatScore(avg,values.length);
         if (partial) score.textContent += ' (resultados recentes)';
       }
       list.replaceChildren();
@@ -119,4 +191,5 @@
     });
   }
   document.querySelectorAll('[data-feedback]').forEach(init);
+  document.querySelectorAll('[data-weekly-games]').forEach(initWeekly);
 })();
