@@ -7,7 +7,10 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/presence"
+      "/api/presence",
+      "/api/ratings",
+      "/api/ratings/weekly",
+      "/api/comments"
     ]
   },
   "durable_objects": {
@@ -15,6 +18,10 @@
       {
         "name": "PRESENCE",
         "class_name": "Presence"
+      },
+      {
+        "name": "COMMUNITY",
+        "class_name": "Community"
       }
     ]
   },
@@ -23,6 +30,12 @@
       "tag": "presence-v1",
       "new_sqlite_classes": [
         "Presence"
+      ]
+    },
+    {
+      "tag": "community-v1",
+      "new_sqlite_classes": [
+        "Community"
       ]
     }
   ]

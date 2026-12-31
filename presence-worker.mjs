@@ -1,4 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
+import { handleCommunity } from './community-worker.mjs';
+export { Community } from './community-worker.mjs';
 
 const TTL = 150_000;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -35,6 +37,7 @@ export class Presence extends DurableObject {
 export default {
   async fetch(request, env) {
     const url=new URL(request.url);
+    if(['/api/ratings','/api/ratings/weekly','/api/comments'].includes(url.pathname))return handleCommunity(request,env);
     if(url.pathname !== '/api/presence') return env.ASSETS.fetch(request);
     if(request.method !== 'POST') return json({error:'method_not_allowed'},405);
     const origin=request.headers.get('Origin');

@@ -29,3 +29,6 @@ const jogosWonderSwan = [
   }
 
 ];
+
+// Identificadores de jogos compartilhados com o Worker.
+globalThis.DGC_TRANSLATED_GAMES = jogosWonderSwan;

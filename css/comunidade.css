@@ -38,3 +38,15 @@
 .weekly-game-title { font-family:'Jersey 10',sans-serif; font-size:clamp(19px,2.5vw,24px); line-height:1.05; overflow-wrap:anywhere; }
 .weekly-game-score { font-size:18px; line-height:1.2; color:#395749; }
 @media (max-width:900px) { .weekly-games-grid { grid-template-columns:1fr; } .weekly-game img { width:60px; height:76px; } }
+
+/* Formulários nativos de avaliação e comentários. */
+.community-panel .native-comment-form { display:grid; gap:8px; margin-bottom:22px; }
+.community-panel .native-comment-form input[type="text"] { width:100%; max-width:360px; padding:10px 12px; border:2px solid #77639c; border-radius:0; background:#f5f1e6; color:#182034; font:inherit; }
+.community-panel .native-comment-form textarea { margin:0; }
+.community-panel .native-comment-form button { justify-self:start; }
+.community-panel button:disabled { cursor:not-allowed; opacity:.65; }
+.community-panel button[hidden] { display:none !important; }
+.community-panel fieldset:disabled { opacity:.6; }
+.community-panel .community-status { color:#f0dc9a; overflow-wrap:anywhere; }
+.community-panel .community-status:empty { display:none; }
+.community-panel .comment-remove { display:block; margin-top:10px; padding:4px 10px; font-size:16px; background:#e2dcd4; border-width:2px; }

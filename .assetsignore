@@ -5,3 +5,4 @@
 /presence-worker.mjs
 /node_modules/
 /.wrangler/
+/community-worker.mjs

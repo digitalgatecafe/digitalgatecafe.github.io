@@ -250,3 +250,6 @@ const spritesCatalogo = {
   "PlayStation": "patamon-ps1.gif",
   "PlayStation 2": "patamon-ps2.gif"
 };
+
+// Identificadores de jogos compartilhados com o Worker.
+globalThis.DGC_ORIGINAL_GAMES = catalogoJogos;
