@@ -1,0 +1,13 @@
+/* Ações editoriais — paleta do Digital Gate Café. */
+.article-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:20px 0;padding:13px;background:#e2edd7;border:2px solid #52765e;border-radius:9px;color:#193d34;text-align:left}
+.article-actions button,.article-actions a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;box-sizing:border-box;padding:8px 13px;border:2px solid #52765e;border-radius:6px;background:#fffdf5;color:#193d34;text-decoration:none;font:inherit;font-size:19px;line-height:1.15;cursor:pointer}
+.article-actions [hidden]{display:none!important}
+.article-actions button:hover:not(:disabled),.article-actions a:hover{background:#f8f0cf}
+.article-actions button:focus-visible,.article-actions a:focus-visible{outline:3px solid #6252a2;outline-offset:3px}
+.article-actions button:disabled{opacity:.7;cursor:wait}
+.article-actions .article-like[aria-pressed=true]{background:#6252a2;border-color:#41347d;color:white}
+.article-actions .article-like>span:first-child{font:700 25px/1 system-ui,sans-serif}
+.article-like-count{font-variant-numeric:tabular-nums}
+.article-action-status{flex-basis:100%;font-size:17px;color:#395749;line-height:1.25}
+.article-action-status:empty{display:none}
+@media(max-width:480px){.article-actions{gap:7px;padding:10px}.article-actions button,.article-actions a{font-size:17px;padding:8px 10px}}

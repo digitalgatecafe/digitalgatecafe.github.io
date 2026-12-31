@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="css/comunidade.css?v=3">
   <link rel="icon" type="image/png" href="patamon.png">
   <link rel="stylesheet" href="css/translation-gallery.css?v=1">
+<link rel="stylesheet" href="css/article-actions.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -120,6 +121,14 @@
           <p>Uma homenagem aos jogos que marcaram a história do Mundo Digital.</p>
           <p><time datetime="2026-12-30">30 de dezembro de 2026</time> · Por Mestre Tyranomon (MasterTyranomon)</p>
         </header>
+<div class="article-actions" data-article="noticia-wonderswan-ptbr" role="group" aria-label="Curtir e compartilhar matéria">
+  <button type="button" class="article-like" aria-pressed="false" disabled><span aria-hidden="true">♡</span> <span data-like-label>Curtir</span> <span class="article-like-count" data-like-count>—</span></button>
+  <button type="button" data-share hidden>Compartilhar</button>
+  <a data-whatsapp target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+  <button type="button" data-copy hidden>Copiar link</button>
+  <span class="article-action-status" role="status" aria-live="polite"></span>
+</div>
+
         <div class="special-covers" aria-label="Os quatro jogos traduzidos">
           <a href="jogo.html?id=anode-cathode-tamer">
             <img src="1-Digimon-Anode-Cathode-Tamer-PTBR.png" alt="Capa de Digimon Anode/Cathode Tamer">
@@ -169,5 +178,6 @@
   <script src="comunidade.js?v=5"></script>
 <script src="portal.js" defer></script>
 <script src="digimon-da-semana.js?v=1" defer></script>
+<script src="article-actions.js?v=1" defer></script>
 </body>
 </html>
