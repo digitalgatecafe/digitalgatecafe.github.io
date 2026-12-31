@@ -57,7 +57,7 @@
     const retry=make('button','Tentar novamente');retry.type='button';retry.hidden=true;
     const status=make('p');status.setAttribute('role','status');status.className='community-status';
     form.append(submit,retry,make('p','Sem cadastro. Um voto por jogo por navegador na semana; você pode alterar sua nota. Usamos um cookie e limites temporários por rede para evitar abusos.','feedback-note'),status);
-    panel.append(form);let ready=false;
+    panel.append(form);panel.querySelector('[data-community-placeholder]')?.remove();let ready=false;
     function apply(data){
       if(!Number.isInteger(data.count)||data.count<0||(data.count>0&&!Number.isFinite(data.avg)))throw Error('invalid_response');
       score.textContent=data.count?formatScore(data.avg,data.count):'Ainda sem avaliações.';
@@ -96,6 +96,7 @@
     form.append(nameLabel,nickname,label,area,note,submit,retry,result);
     panel.append(form,make('h3','Comentários da comunidade'));
     const list=make('div',null,'comment-list');list.setAttribute('aria-live','polite');list.append(make('p','Carregando comentários…'));panel.append(list);
+    panel.querySelector('[data-community-placeholder]')?.remove();
     let ready=false,busy=false;
     function render(data){
       if(!Array.isArray(data.comments))throw Error('invalid_response');

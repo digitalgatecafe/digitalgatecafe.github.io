@@ -1,0 +1,55 @@
+/
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/index
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/jogo
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/jogo.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/biblioteca
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/biblioteca.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/digimon-world-2
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/digimon-world-2.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/digimon-world-4
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/digimon-world-4.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/noticia-wonderswan-ptbr
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/noticia-wonderswan-ptbr.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/comunidade.js
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
