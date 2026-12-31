@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/fangames.css?v=2"><link rel="stylesheet" href="css/comunidade.css?v=4"><link rel="icon" type="image/png" href="patamon.png"><style>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/fangames.css?v=3"><link rel="stylesheet" href="css/comunidade.css?v=4"><link rel="icon" type="image/png" href="patamon.png"><style>
 .home-audio-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 12px;background:#d8e9bd;color:#193d34;border:2px solid #52765e;box-shadow:2px 2px 0 #28344b;font:400 20px/1.05 'VT323',monospace;cursor:pointer;}
 .home-audio-toggle:hover{background:#fff0cf;}
 .home-audio-toggle:focus-visible{outline:3px solid #716298;outline-offset:3px;}
@@ -157,7 +157,13 @@
   <section class="home-new-content" aria-labelledby="newContentTitle"><div><span class="category">Novidades · 31/12/2026</span><h3 id="newContentTitle">Detonados da saga Ryo: edição ampliada!</h3><p>56 páginas em PDF: rotas detalhadas, chefes, Digimentais, evoluções e segredos. Emuladores de WonderSwan para Android e PC continuam disponíveis.</p></div><div class="home-new-actions"><a class="primary-button" href="guias.html#saga-ryo">VER GUIAS</a><a class="primary-button" href="biblioteca.html?tipo=emuladores">EMULADORES</a></div></section>
 <section class="fan-news" id="fangames" aria-labelledby="fanNewsTitle">
   <div class="fan-news-heading"><h2 id="fanNewsTitle">Fangames em destaque</h2><p>Projetos feitos por fãs que merecem a nossa atenção.</p></div>
-  <div class="fan-news-grid">
+  <div class="fan-carousel-controls" role="group" aria-label="Controles dos fangames em destaque" hidden>
+    <button type="button" data-fan-prev aria-label="Notícia anterior" title="Notícia anterior">‹</button>
+    <span class="fan-carousel-position" data-fan-position aria-hidden="true">1 / 2</span>
+    <button type="button" data-fan-next aria-label="Próxima notícia" title="Próxima notícia">›</button>
+    <button type="button" data-fan-toggle aria-label="Pausar rotação automática" title="Pausar rotação automática">Ⅱ</button>
+  </div>
+  <div class="fan-news-grid" data-fan-slides>
     <article class="fan-news-card fan-rhapsody"><div class="fan-project-banner"><span>Projeto de GGG</span><strong>Digimon<br>Rhapsody</strong></div><a class="fan-cover" href="noticia-digimon-rhapsody.html"><img src="assets/fangames/rhapsody-horizonte.png" alt="Arte de Rhapsody: Hiro e Gammamon observam uma ameaça brilhante sobre a cidade" width="1000" height="643" loading="lazy"><span>Arte divulgada por GGG</span></a><div class="fan-news-body">
       <span class="fan-news-meta">31/12/2026 · Em desenvolvimento</span>
       <h3><a href="noticia-digimon-rhapsody.html">Uma nova aventura em pixel art</a></h3>
@@ -220,6 +226,7 @@
 <script src="digimon-da-semana.js?v=2" defer></script>
 <script src="home-audio.js?v=2" defer></script>
 <script src="projetos.js" defer></script>
+<script src="fangames-carousel.js?v=1" defer></script>
 <audio id="giftChime" src="audio/presente.mp3" preload="auto"></audio>
 <script>
 (() => {

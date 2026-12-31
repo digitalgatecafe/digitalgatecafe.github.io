@@ -68,3 +68,23 @@
 .fan-mini-link{background:#e1edcf;border:1px solid #a6bca0;padding:6px 8px;color:#264b3c;font:600 12px/1.3 system-ui,sans-serif;text-decoration:none}
 .fan-mini-link:hover{text-decoration:underline}
 @media(max-width:650px){.fan-video-grid,.fan-update-grid{grid-template-columns:1fr}.fan-trailer-overlay strong{font-size:15px}}
+
+/* Carrossel somente na página inicial; Notícias continua exibindo todos os cards. */
+.fan-carousel-controls[hidden]{display:none}
+.fan-carousel-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px}
+.fan-carousel-controls button{min-width:44px;min-height:44px;display:grid;place-items:center;padding:5px 10px;color:#193d34;background:#e1edcf;border:2px solid #52765e;border-radius:5px;font:bold 24px/1 system-ui,sans-serif;cursor:pointer}
+.fan-carousel-controls button:hover{background:#b5d8a9}
+.fan-carousel-controls button:focus-visible{outline:3px solid #6252a2;outline-offset:3px}
+.fan-carousel-position{min-width:46px;text-align:center;color:#395149;font:600 14px/1.4 system-ui,sans-serif}
+.fan-carousel-ready [data-fan-slides]{grid-template-columns:minmax(0,1fr);gap:0}
+.fan-carousel-ready [data-fan-slides]>.fan-news-card{grid-area:1/1;visibility:hidden;pointer-events:none;opacity:0}
+.fan-carousel-ready [data-fan-slides]>.fan-news-card.is-current{visibility:visible;pointer-events:auto;opacity:1;animation:fan-slide-in .24s ease-out}
+@keyframes fan-slide-in{from{opacity:.45}to{opacity:1}}
+@media(min-width:651px){
+  .fan-carousel-ready [data-fan-slides]>.fan-news-card{display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);grid-template-rows:auto 1fr}
+  .fan-carousel-ready .fan-project-banner{grid-area:1/1;min-height:110px}
+  .fan-carousel-ready .fan-cover{grid-area:2/1;aspect-ratio:16/9;align-self:start}
+  .fan-carousel-ready .fan-news-body{grid-area:1/2/3/3;justify-content:center}
+  .fan-carousel-ready .fan-news-actions{margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){.fan-carousel-ready [data-fan-slides]>.fan-news-card.is-current{animation:none}}
