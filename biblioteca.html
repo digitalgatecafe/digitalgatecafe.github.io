@@ -41,7 +41,7 @@
       transform: translateY(-3px);
     }
 
-    .library-kinds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+    .library-kinds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
     .library-kind {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:110px;line-height:1.12;}
     .library-kind small {font:400 17px/1.1 'VT323',monospace;color:#355b4c;}
     .mod-card {text-align:left;cursor:default;line-height:1.3;}
@@ -163,6 +163,27 @@
     .catalog-game small {font:400 16px/1.1 'VT323',monospace;color:#355b4c;}
     .library-upcoming img {display:block;width:100%;max-width:280px;margin:0 auto 12px;}
     @media(max-width:600px){.library-step-nav{justify-content:center;text-align:center;}.console-grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));}}
+      .emulator-panel{text-align:left;margin:10px 0}
+    .emu-intro{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px;background:#101426;border:1px solid #77639c}
+    .emu-intro img{width:100px;max-width:100%;image-rendering:pixelated}
+    .emu-intro div{flex:1;min-width:180px}
+    .emu-intro h2{margin:0 0 8px;font-size:30px;color:#e2f1d5}
+    .emu-intro p,.emu-instructions p{font:400 15px/1.5 system-ui,sans-serif;margin:0}
+    .emu-group-title{font-size:29px;margin:24px 0 10px;color:#e2f1d5}
+    .emu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .emu-card{padding:17px;background:#fffdf1;color:#193d34;border:2px solid #a9cfa0;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .emu-card h3{font-size:29px;line-height:1;margin:0 0 6px}
+    .emu-card p{font:400 14px/1.5 system-ui,sans-serif;margin:7px 0 14px}
+    .emu-card small{font:400 17px/1.1 'VT323',monospace;color:#524578}
+    .emu-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+    .emu-links .primary-button{background:#a9d2a0;color:#193d34;font-size:19px;padding:8px 12px}
+    .emu-links .primary-button:hover{background:#d8e9bd}
+    .emu-links a:not(.primary-button){font:600 13px/1.3 system-ui,sans-serif;color:#315945;text-decoration:underline}
+    .emu-instructions{margin-top:24px;padding:18px;border:1px solid #77639c;background:#101426}
+    .emu-instructions h3{font-size:26px;margin:0 0 10px;color:#e2f1d5}
+    .emu-instructions ol{font:400 15px/1.5 system-ui,sans-serif;padding-left:24px}
+    .emu-instructions a{color:#bee4aa}
+    @media(max-width:650px){.emu-grid{grid-template-columns:1fr}.emu-intro{gap:12px}}
   </style>
 
   <link rel="icon" type="image/png" href="patamon.png">
@@ -266,6 +287,7 @@
             <button class="library-node library-kind" type="button" data-kind="ptbr">JOGOS EM PORTUGUÊS<small>Traduções e projetos</small></button>
             <button class="library-node library-kind" type="button" data-kind="originais">JOGOS ORIGINAIS<small>Catálogo por console</small></button>
             <button class="library-node library-kind" type="button" data-kind="mods">MODS<small>Modificações feitas por fãs</small></button>
+            <button class="library-node library-kind" type="button" data-kind="emuladores">EMULADORES<small>WonderSwan · Android e PC</small></button>
           </div>
 
           <div class="library-step-nav" id="libraryStepNav" hidden>
@@ -301,6 +323,17 @@
                id="consoleList" hidden>
           </div>
 
+          <section class="emulator-panel reveal" id="emulatorPanel" hidden aria-label="Emuladores WonderSwan">
+            <div class="emu-intro"><img src="patamon-wonderswan.gif" alt="Patamon com um WonderSwan" loading="lazy"><div><h2>WonderSwan e WonderSwan Color</h2><p>Escolha seu aparelho e baixe o emulador diretamente da página oficial do projeto ou da loja.</p></div></div>
+            <h3 class="emu-group-title">Android</h3><div class="emu-grid">
+<article class="emu-card"><h3>WonderDroid Ultra</h3><small>Android · Aplicativo dedicado</small><p>Suporte a WonderSwan e WonderSwan Color. Uma opção direta para organizar e jogar no celular.</p><div class="emu-links"><a class="primary-button" href="https://play.google.com/store/apps/details?id=com.atelieryl.wonderdroid" target="_blank" rel="noopener noreferrer">GOOGLE PLAY</a><a href="https://github.com/williehwc/wonderdroid-x" target="_blank" rel="noopener noreferrer">Código-fonte</a></div></article>
+<article class="emu-card"><h3>RetroArch</h3><small>Android · Multissistema</small><p>Use o núcleo Bandai – WonderSwan/Color (Beetle Cygne). O site oficial oferece versões para Android.</p><div class="emu-links"><a class="primary-button" href="https://www.retroarch.com/platforms.html" target="_blank" rel="noopener noreferrer">SITE OFICIAL</a><a href="https://docs.libretro.com/library/beetle_cygne/" target="_blank" rel="noopener noreferrer">Documentação do núcleo</a></div></article>
+            </div><h3 class="emu-group-title">PC</h3><div class="emu-grid">
+<article class="emu-card"><h3>ares</h3><small>Windows / macOS / Linux · Multissistema</small><p>Emulador de código aberto com interface gráfica e suporte aos dois modelos do WonderSwan.</p><div class="emu-links"><a class="primary-button" href="https://ares-emu.net/" target="_blank" rel="noopener noreferrer">SITE OFICIAL</a></div></article>
+<article class="emu-card"><h3>Mednafen</h3><small>Windows / Linux · Multissistema</small><p>Opção mais técnica, operada por linha de comando, com suporte a saves e configuração de controles.</p><div class="emu-links"><a class="primary-button" href="https://mednafen.github.io/" target="_blank" rel="noopener noreferrer">SITE OFICIAL</a><a href="https://mednafen.github.io/documentation/wswan.html" target="_blank" rel="noopener noreferrer">Manual WonderSwan</a></div></article>
+<article class="emu-card"><h3>RetroArch</h3><small>Windows / macOS / Linux · Multissistema</small><p>Instale o núcleo Beetle Cygne para usar os jogos de WonderSwan e WonderSwan Color pelo RetroArch.</p><div class="emu-links"><a class="primary-button" href="https://www.retroarch.com/platforms.html" target="_blank" rel="noopener noreferrer">SITE OFICIAL</a><a href="https://docs.libretro.com/library/beetle_cygne/" target="_blank" rel="noopener noreferrer">Documentação do núcleo</a></div></article>
+            </div><div class="emu-instructions"><h3>Como começar</h3><ol><li>Instale o emulador pelo link oficial.</li><li>No RetroArch, baixe o núcleo Beetle Cygne pelo atualizador, quando disponível.</li><li>Abra o arquivo .ws ou .wsc de um jogo que você possua legalmente, usando a opção de carregar conteúdo.</li><li>Configure os controles e mantenha cópias dos saves.</li></ol><p>Os emuladores não incluem jogos. Use suas próprias cópias autorizadas. As opções e controles variam conforme o aplicativo. <a href="guias.html#saga-ryo">Confira também os guias da saga Ryo.</a></p></div>
+          </section>
           <div class="waiting-screen reveal"
                id="waitingScreen" hidden>
 
@@ -353,12 +386,13 @@
   const lista = byId('consoleList'), tela = byId('waitingScreen'), stepNav = byId('libraryStepNav'), stepTitle = byId('libraryStepTitle'), back = byId('libraryBack');
   const kindButtons = Array.from(tipos.querySelectorAll('[data-kind]'));
   const groupButtons = Array.from(groupChoices.querySelectorAll('[data-group]'));
-  const kindTitles = {ptbr:'Jogos em português',originais:'Jogos originais',mods:'Mods'};
+  const kindTitles = {ptbr:'Jogos em português',originais:'Jogos originais',mods:'Mods',emuladores:'Emuladores'};
+  const emulatorPanel = byId('emulatorPanel');
   const groupTitles = {portateis:'Consoles portáteis',mesa:'Consoles de mesa'};
   let selectedKind = null, selectedGroup = null, selectedConsole = null;
   const catalogo = document.createElement('div'); catalogo.className='reveal'; catalogo.hidden=true; catalogo.style.marginTop='22px'; tela.before(catalogo);
   function el(tag, cls, txt) { const node=document.createElement(tag); if(cls)node.className=cls; if(txt)node.textContent=txt; return node; }
-  function hideViews() { tipos.hidden=true; groupChoices.hidden=true; groupConnector.hidden=true; lista.hidden=true; tela.hidden=true; catalogo.hidden=true; }
+  function hideViews() { tipos.hidden=true; groupChoices.hidden=true; groupConnector.hidden=true; lista.hidden=true; tela.hidden=true; catalogo.hidden=true; emulatorPanel.hidden=true; }
   function nav(title,label) {stepNav.hidden=false;stepTitle.textContent=title;back.textContent=label;}
   function consoles(group) { return grupos[group].filter(c => selectedKind !== 'ptbr' || c === 'WonderSwan' || c === 'PlayStation' || c === 'PlayStation 2'); }
   function showKinds(focusKind) {
@@ -370,6 +404,7 @@
     selectedKind=kind;selectedGroup=null;selectedConsole=null;hideViews();
     nav(kindTitles[kind],'← Voltar às categorias');
     if(kind==='mods') {showMods();back.focus({preventScroll:true});return;}
+    if(kind==='emuladores'){emulatorPanel.hidden=false;back.focus({preventScroll:true});return;}
     groupChoices.hidden=false;
     groupButtons.forEach(b=>{b.hidden=consoles(b.dataset.group).length===0;b.setAttribute('aria-expanded','false');});
     (groupButtons.find(b=>b.dataset.group===focusGroup && !b.hidden)||groupButtons.find(b=>!b.hidden))?.focus({preventScroll:true});

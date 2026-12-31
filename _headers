@@ -57,3 +57,16 @@
 /jogos.js
   ! Cache-Control
   Cache-Control: no-cache, must-revalidate
+
+
+/guias
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/guias.html
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
+
+/guias/*.pdf
+  Content-Type: application/pdf
+  Content-Disposition: attachment
