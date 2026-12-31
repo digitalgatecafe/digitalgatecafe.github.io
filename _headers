@@ -53,3 +53,7 @@
 /comunidade.js
   ! Cache-Control
   Cache-Control: no-cache, must-revalidate
+
+/jogos.js
+  ! Cache-Control
+  Cache-Control: no-cache, must-revalidate
