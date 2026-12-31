@@ -88,3 +88,12 @@
   .fan-carousel-ready .fan-news-actions{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.fan-carousel-ready [data-fan-slides]>.fan-news-card.is-current{animation:none}}
+
+/* DigitalLink: paletas próprias, material publicado pelos projetos */
+.fan-dmweb,.fan-article.fan-dmweb{--fan-accent:#90dbe9;--fan-dark:#18354b}
+.fan-odyssey,.fan-article.fan-odyssey{--fan-accent:#e7ce95;--fan-dark:#384b32}
+.fan-dmweb .fan-cover img,.fan-odyssey .fan-cover img{object-fit:contain;background:#101c2a}
+.fan-logo-art{max-width:460px;margin-inline:auto;background:#172437}.fan-logo-art figcaption{background:#ecf2de}
+.dm-care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}.dm-care-grid>div{border:1px solid #a6bca0;background:#24443f;color:white;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px}.dm-care-grid img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.dm-care-grid span{font-size:13px;color:#deedd8}
+.fan-image-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fan-image-pair .fan-art{margin:0}.fan-steps{padding-left:23px;margin:0 0 18px}
+@media(max-width:650px){.fan-image-pair{grid-template-columns:1fr}}
