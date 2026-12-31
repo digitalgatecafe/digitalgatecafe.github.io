@@ -1,0 +1,19 @@
+/* Capturas reais das traduções — Digital Gate Café */
+.translation-gallery{margin:28px 0;padding:clamp(14px,3.1vw,26px);background:#fdfcf4;border:2px solid #52765e;box-shadow:0 4px 0 #b4c8ac;color:#193d34}
+.translation-gallery h2{font-size:clamp(22px,3vw,29px);line-height:1.2;margin:0 0 8px;color:#193d34}
+.translation-gallery p{font:inherit;color:#486055;margin:0 0 18px}
+.translation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.translation-grid figure{margin:0;min-width:0;display:flex;flex-direction:column;border:1px solid #52765e;background:#182044}
+.translation-grid figure a{display:block;min-width:0;overflow:hidden}
+.translation-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#11172b;image-rendering:auto}
+.translation-gallery[data-platform="wonderswan"] .translation-grid img,.translation-news .translation-grid img{aspect-ratio:14/9;image-rendering:pixelated}
+.translation-grid figcaption{padding:9px 11px;line-height:1.4;font-family:system-ui,sans-serif;font-size:14px;color:#e2f1d5}
+.translation-grid a:focus-visible{outline:3px solid #b6dbad;outline-offset:-3px}
+.translation-news .translation-grid figcaption a{color:#e2f1d5}
+.home-highlight-grid #projects .next-project-cover{height:auto;display:block;padding:10px;background:#182044;text-align:left}
+#projects .project-preview-lead{position:relative;margin:0}
+.home-highlight-grid #projects .project-preview-lead img{display:block;width:100%;max-width:none;max-height:none;aspect-ratio:4/3;object-fit:contain;background:#10152a}
+#projects .project-preview-caption{display:block;padding:8px 5px;color:#e2f1d5;font:600 12px/1.4 system-ui,sans-serif}
+#projects .project-preview-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-highlight-grid #projects .project-preview-strip img{display:block;width:100%;max-width:none;max-height:none;aspect-ratio:4/3;object-fit:contain;background:#10152a;border:1px solid #77639c}
+@media(max-width:540px){.translation-grid{grid-template-columns:1fr}.translation-gallery{padding:13px}}
