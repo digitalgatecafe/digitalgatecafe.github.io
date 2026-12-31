@@ -11,7 +11,8 @@
       "/api/ratings",
       "/api/ratings/weekly",
       "/api/comments",
-      "/api/popular"
+      "/api/popular",
+      "/api/article-likes"
     ]
   },
   "durable_objects": {

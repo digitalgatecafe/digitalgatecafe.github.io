@@ -4,6 +4,7 @@ import './jogos.js';
 
 const GAMES=new Set([...globalThis.DGC_ORIGINAL_GAMES,...globalThis.DGC_TRANSLATED_GAMES].map(g=>g.id).concat('digimon-world-2'));
 const TOPICS=new Set([...GAMES,'noticia-wonderswan']);
+const ARTICLES=new Set(["noticia-digimon-rhapsody","noticia-digimon-world-legends","noticia-dmweb","noticia-tamer-odyssey","noticia-time-stranger","noticia-wonderswan-ptbr"]);
 const COOKIE='__Host-dgc-vote', HOUR=3600000, YEAR=31536000;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const tokenRE=/^([0-9a-f-]{36})\.([0-9a-f]{64})$/;
@@ -49,6 +50,7 @@ export class Community extends DurableObject{
     this.sql.exec('CREATE INDEX IF NOT EXISTS limits_expiry ON limits(expires)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS comments (id TEXT PRIMARY KEY,topic TEXT NOT NULL,voter TEXT NOT NULL,nickname TEXT NOT NULL,message TEXT NOT NULL,created INTEGER NOT NULL)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS comments_topic_date ON comments(topic,created DESC)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS article_likes (article TEXT NOT NULL,voter TEXT NOT NULL,PRIMARY KEY(article,voter))');
     // Contagem diária por navegador, com identificadores HMAC que expiram semanalmente.
     this.sql.exec("CREATE TABLE IF NOT EXISTS activity (day INTEGER NOT NULL,game TEXT NOT NULL,kind TEXT NOT NULL,visitor TEXT NOT NULL,edition TEXT NOT NULL,PRIMARY KEY(day,game,kind,visitor))");
     this.sql.exec("CREATE INDEX IF NOT EXISTS activity_week ON activity(day,kind,game)");
@@ -81,6 +83,11 @@ export class Community extends DurableObject{
     const own=this.sql.exec('SELECT rating FROM overall_votes WHERE game=? AND voter=?',game,voter).toArray()[0];
     const weekly=this.sql.exec('SELECT rating FROM weekly_votes WHERE week=? AND game=? AND voter=?',week,game,voter).toArray()[0];
     return {game,count:Number(stats.count),avg:stats.avg===null?null:Number(stats.avg),myRating:own?Number(own.rating):null,votedThisWeek:!!weekly};
+  }
+  likeSummary(article,voter){
+    const count=this.sql.exec('SELECT COUNT(*) AS count FROM article_likes WHERE article=?',article).one().count;
+    const liked=!!this.sql.exec('SELECT 1 FROM article_likes WHERE article=? AND voter=?',article,voter).toArray().length;
+    return {article,count:Number(count),liked};
   }
   commentList(topic,voter){
     const rows=this.sql.exec('SELECT id,nickname,message,created,voter FROM comments WHERE topic=? ORDER BY created DESC,id DESC LIMIT 30',topic).toArray();
@@ -117,20 +124,34 @@ export class Community extends DurableObject{
       });
       return json(result.status===429?{error:'rate_limited'}:{recorded:result.recorded},result.status);
     }
-    const comments=url.pathname==='/comments';
-    if(!comments&&url.pathname!=='/vote')return json({error:'not_found'},404);
+    const likes=url.pathname==='/likes',comments=url.pathname==='/comments';
+    if(!likes&&!comments&&url.pathname!=='/vote')return json({error:'not_found'},404);
     let voter=await this.voter(request.headers.get('X-DGC-Token')||'');
     if(request.method==='GET'){
-      const id=url.searchParams.get(comments?'topic':'game');
-      if(!(comments?TOPICS:GAMES).has(id))return json({error:'not_found'},404);
+      const id=url.searchParams.get(likes?'article':comments?'topic':'game');
+      if(!(likes?ARTICLES:comments?TOPICS:GAMES).has(id))return json({error:'not_found'},404);
       let cookie;if(!voter){const issued=await this.issue();voter=issued.id;cookie=cookieHeader(issued.token);}
-      return json(comments?this.commentList(id,voter):this.summary(id,voter,week),200,cookie?{'Set-Cookie':cookie}:{});
+      return json(likes?this.likeSummary(id,voter):comments?this.commentList(id,voter):this.summary(id,voter,week),200,cookie?{'Set-Cookie':cookie}:{});
     }
     if(request.method!=='POST')return json({error:'method_not_allowed'},405);
     if(!voter)return json({error:'session_required'},401);
     let data;try{data=await smallJSON(request);}catch{return json({error:'invalid_request'},400);}
     if(!data||typeof data!=='object')return json({error:'invalid_request'},400);
     const network=request.headers.get('X-DGC-Network')||'';
+    if(likes){
+      const {article,liked}=data;
+      if(!ARTICLES.has(article)||typeof liked!=='boolean')return json({error:'invalid_like'},400);
+      const buckets=[{id:'like:v:'+hour+':'+voter,max:40}];
+      if(network)buckets.push({id:'like:n:'+await this.sign('like:'+hour+':'+network),max:160});
+      const result=this.storage.transactionSync(()=>{
+        const prior=this.likeSummary(article,voter);
+        if(prior.liked===liked)return {status:200,data:prior};
+        if(!this.consume(buckets,now,hour))return {status:429,data:{error:'rate_limited'}};
+        if(liked)this.sql.exec('INSERT OR IGNORE INTO article_likes(article,voter) VALUES(?,?)',article,voter);
+        else this.sql.exec('DELETE FROM article_likes WHERE article=? AND voter=?',article,voter);
+        return {status:200,data:this.likeSummary(article,voter)};
+      });return json(result.data,result.status);
+    }
     if(comments){
       const {topic,action}=data;if(!TOPICS.has(topic))return json({error:'not_found'},404);
       if(action==='delete'){
@@ -168,7 +189,7 @@ export class Community extends DurableObject{
   }
 }
 export async function handleCommunity(request,env){
-  const url=new URL(request.url),weekly=url.pathname==='/api/ratings/weekly',comments=url.pathname==='/api/comments',popular=url.pathname==='/api/popular';
+  const url=new URL(request.url),weekly=url.pathname==='/api/ratings/weekly',comments=url.pathname==='/api/comments',popular=url.pathname==='/api/popular',likes=url.pathname==='/api/article-likes';
   if(weekly&&request.method!=='GET')return json({error:'method_not_allowed'},405);
   if(!['GET','POST'].includes(request.method))return json({error:'method_not_allowed'},405);
   if(request.method==='POST'&&(request.headers.get('Origin')!==url.origin||!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||'')))return json({error:'forbidden'},403);
@@ -179,8 +200,8 @@ export async function handleCommunity(request,env){
     // Endereços de rede são usados apenas para gerar hashes temporários de controle de abuso.
     const network=request.headers.get('CF-Connecting-IP');if(network)headers.set('X-DGC-Network',network.slice(0,128));
   }
-  const internal=new URL(popular?'https://community.internal/popular':weekly?'https://community.internal/weekly':comments?'https://community.internal/comments':'https://community.internal/vote');
-  if(!weekly&&!popular&&request.method==='GET'){const key=comments?'topic':'game';internal.searchParams.set(key,url.searchParams.get(key)||'');}
+  const internal=new URL(likes?'https://community.internal/likes':popular?'https://community.internal/popular':weekly?'https://community.internal/weekly':comments?'https://community.internal/comments':'https://community.internal/vote');
+  if(!weekly&&!popular&&request.method==='GET'){const key=likes?'article':comments?'topic':'game';internal.searchParams.set(key,url.searchParams.get(key)||'');}
   try{return await env.COMMUNITY.get(env.COMMUNITY.idFromName('digital-gate-cafe-community')).fetch(new Request(internal,{method:request.method,headers,body}));}
   catch{return json({error:'community_unavailable'},503);}
 }
