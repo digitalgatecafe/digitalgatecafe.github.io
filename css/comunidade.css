@@ -50,3 +50,12 @@
 .community-panel .community-status { color:#f0dc9a; overflow-wrap:anywhere; }
 .community-panel .community-status:empty { display:none; }
 .community-panel .comment-remove { display:block; margin-top:10px; padding:4px 10px; font-size:16px; background:#e2dcd4; border-width:2px; }
+
+/* Popularidade: dois rankings compactos, com a mesma identidade das votações. */
+.popularity-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+.popularity-group { min-width:0; }
+.popularity-group h4 { color:#193d34; font-size:clamp(22px,3vw,28px); margin:8px 0 12px; line-height:1.1; }
+.popularity-group .weekly-games-grid { grid-template-columns:1fr; padding:0; gap:8px; }
+.popularity-label { font-size:.65em; font-weight:400; }
+.popularity-note { font-size:16px; line-height:1.35; color:#395749; margin:14px 0 0; }
+@media (max-width:660px) { .popularity-columns { grid-template-columns:1fr; gap:8px; } }

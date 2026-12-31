@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/comunidade.css?v=3"><link rel="icon" type="image/png" href="patamon.png"><style>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Digimon Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/comunidade.css?v=4"><link rel="icon" type="image/png" href="patamon.png"><style>
 .home-audio-toggle{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 12px;background:#d8e9bd;color:#193d34;border:2px solid #52765e;box-shadow:2px 2px 0 #28344b;font:400 20px/1.05 'VT323',monospace;cursor:pointer;}
 .home-audio-toggle:hover{background:#fff0cf;}
 .home-audio-toggle:focus-visible{outline:3px solid #716298;outline-offset:3px;}
@@ -158,6 +158,23 @@
     <p data-weekly-status role="status">Carregando ranking da comunidade…</p>
     <ol class="weekly-games-grid" data-weekly-list hidden></ol>
   </section>
+  <section class="weekly-games popularity-games" aria-labelledby="popularTitle" data-popularity>
+    <h3 id="popularTitle">Jogos em alta</h3>
+    <p class="weekly-games-period">Top 3 da semana · Segunda a domingo (horário de Brasília)</p>
+    <div class="popularity-columns">
+      <div class="popularity-group" data-popularity-kind="view">
+        <h4>Mais procurados</h4>
+        <p data-popularity-status role="status">Carregando ranking…</p>
+        <ol class="weekly-games-grid" data-popularity-list hidden></ol>
+      </div>
+      <div class="popularity-group" data-popularity-kind="download">
+        <h4>Mais baixados <span class="popularity-label">(cliques)</span></h4>
+        <p data-popularity-status role="status">Carregando ranking…</p>
+        <ol class="weekly-games-grid" data-popularity-list hidden></ol>
+      </div>
+    </div>
+    <p class="popularity-note">Contamos até um acesso e um clique por jogo, por navegador, a cada dia. Cliques em links de download ou catálogos externos não confirmam downloads concluídos.</p>
+  </section>
 </section>
 <dialog id="yearGift" class="year-gift" aria-labelledby="yearGiftTitle">
   <div class="year-gift-bar"><h2 id="yearGiftTitle">Adeus, 2026!</h2><button type="button" id="closeGift" aria-label="Fechar surpresa">×</button></div>
@@ -178,6 +195,7 @@
 <script src="jogos.js?v=20261231" defer></script>
 <script src="catalogo-jogos.js?v=2" defer></script>
 <script src="comunidade.js?v=5" defer></script>
+<script src="popularidade.js?v=1" defer></script>
 <script src="portal.js" defer></script>
 <script src="digimon-da-semana.js?v=2" defer></script>
 <script src="home-audio.js?v=2" defer></script>

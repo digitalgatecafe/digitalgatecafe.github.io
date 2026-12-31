@@ -49,6 +49,9 @@ export class Community extends DurableObject{
     this.sql.exec('CREATE INDEX IF NOT EXISTS limits_expiry ON limits(expires)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS comments (id TEXT PRIMARY KEY,topic TEXT NOT NULL,voter TEXT NOT NULL,nickname TEXT NOT NULL,message TEXT NOT NULL,created INTEGER NOT NULL)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS comments_topic_date ON comments(topic,created DESC)');
+    // Contagem diária por navegador, com identificadores HMAC que expiram semanalmente.
+    this.sql.exec("CREATE TABLE IF NOT EXISTS activity (day INTEGER NOT NULL,game TEXT NOT NULL,kind TEXT NOT NULL,visitor TEXT NOT NULL,edition TEXT NOT NULL,PRIMARY KEY(day,game,kind,visitor))");
+    this.sql.exec("CREATE INDEX IF NOT EXISTS activity_week ON activity(day,kind,game)");
     let secret=this.sql.exec("SELECT value FROM community_meta WHERE name='secret'").toArray()[0]?.value;
     if(!secret){secret=hex(crypto.getRandomValues(new Uint8Array(32)));this.sql.exec("INSERT INTO community_meta(name,value) VALUES('secret',?)",secret);}
     this.key=crypto.subtle.importKey('raw',bytes(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
@@ -88,6 +91,31 @@ export class Community extends DurableObject{
     if(url.pathname==='/weekly'&&request.method==='GET'){
       const rows=this.sql.exec('SELECT game AS id,COUNT(*) AS count,AVG(rating) AS avg FROM weekly_votes WHERE week=? GROUP BY game',week).toArray();
       return json({weekStart:new Date(week).toISOString(),games:rows.filter(r=>GAMES.has(r.id)).map(r=>({id:r.id,count:Number(r.count),avg:Number(r.avg)}))});
+    }
+    if(url.pathname==='/popular'){
+      if(request.method==='GET'){
+        const rows=this.sql.exec("SELECT game AS id,kind,COUNT(*) AS count,SUM(CASE WHEN edition='project' THEN 1 ELSE 0 END) AS projects FROM activity WHERE day>=? GROUP BY game,kind ORDER BY count DESC,game ASC",week).toArray();
+        return json({weekStart:new Date(week).toISOString(),games:rows.filter(r=>GAMES.has(r.id)).map(r=>({id:r.id,kind:r.kind,count:Number(r.count),project:Number(r.projects)>Number(r.count)/2}))});
+      }
+      if(request.method!=='POST')return json({error:'method_not_allowed'},405);
+      let data;try{data=await smallJSON(request);}catch{return json({error:'invalid_request'},400);}
+      if(!data||typeof data!=='object')return json({error:'invalid_request'},400);
+      const {game,kind,session,edition}=data;
+      if(!GAMES.has(game)||!['view','download'].includes(kind)||typeof session!=='string'||!uuid.test(session))return json({error:'invalid_activity'},400);
+      const project=edition==='project'&&(game==='digimon-world-2'||game==='digimon-world-4')?'project':'catalog';
+      const day=Math.floor((now-3*HOUR)/(24*HOUR))*24*HOUR+3*HOUR;
+      const visitor=await this.sign('activity:'+day+':'+session);
+      const buckets=[{id:'activity:v:'+hour+':'+visitor,max:120}];
+      const network=request.headers.get('X-DGC-Network')||'';
+      if(network)buckets.push({id:'activity:n:'+await this.sign('activity:'+hour+':'+network),max:500});
+      const result=this.storage.transactionSync(()=>{
+        this.sql.exec('DELETE FROM activity WHERE day<?',week);
+        if(this.sql.exec('SELECT 1 FROM activity WHERE day=? AND game=? AND kind=? AND visitor=?',day,game,kind,visitor).toArray().length)return {status:200,recorded:false};
+        if(!this.consume(buckets,now,hour))return {status:429,recorded:false};
+        this.sql.exec('INSERT INTO activity(day,game,kind,visitor,edition) VALUES(?,?,?,?,?)',day,game,kind,visitor,project);
+        return {status:200,recorded:true};
+      });
+      return json(result.status===429?{error:'rate_limited'}:{recorded:result.recorded},result.status);
     }
     const comments=url.pathname==='/comments';
     if(!comments&&url.pathname!=='/vote')return json({error:'not_found'},404);
@@ -140,7 +168,7 @@ export class Community extends DurableObject{
   }
 }
 export async function handleCommunity(request,env){
-  const url=new URL(request.url),weekly=url.pathname==='/api/ratings/weekly',comments=url.pathname==='/api/comments';
+  const url=new URL(request.url),weekly=url.pathname==='/api/ratings/weekly',comments=url.pathname==='/api/comments',popular=url.pathname==='/api/popular';
   if(weekly&&request.method!=='GET')return json({error:'method_not_allowed'},405);
   if(!['GET','POST'].includes(request.method))return json({error:'method_not_allowed'},405);
   if(request.method==='POST'&&(request.headers.get('Origin')!==url.origin||!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||'')))return json({error:'forbidden'},403);
@@ -151,8 +179,8 @@ export async function handleCommunity(request,env){
     // Endereços de rede são usados apenas para gerar hashes temporários de controle de abuso.
     const network=request.headers.get('CF-Connecting-IP');if(network)headers.set('X-DGC-Network',network.slice(0,128));
   }
-  const internal=new URL(weekly?'https://community.internal/weekly':comments?'https://community.internal/comments':'https://community.internal/vote');
-  if(!weekly&&request.method==='GET'){const key=comments?'topic':'game';internal.searchParams.set(key,url.searchParams.get(key)||'');}
+  const internal=new URL(popular?'https://community.internal/popular':weekly?'https://community.internal/weekly':comments?'https://community.internal/comments':'https://community.internal/vote');
+  if(!weekly&&!popular&&request.method==='GET'){const key=comments?'topic':'game';internal.searchParams.set(key,url.searchParams.get(key)||'');}
   try{return await env.COMMUNITY.get(env.COMMUNITY.idFromName('digital-gate-cafe-community')).fetch(new Request(internal,{method:request.method,headers,body}));}
   catch{return json({error:'community_unavailable'},503);}
 }

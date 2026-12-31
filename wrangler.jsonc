@@ -10,7 +10,8 @@
       "/api/presence",
       "/api/ratings",
       "/api/ratings/weekly",
-      "/api/comments"
+      "/api/comments",
+      "/api/popular"
     ]
   },
   "durable_objects": {
