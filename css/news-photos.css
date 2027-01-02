@@ -1,0 +1,21 @@
+/* Imagens editoriais — sem alterar o layout global. */
+.fan-article-body .news-photo{margin:18px 0 24px;background:#fffdf4;border:1px solid #a7bca4;overflow:hidden}
+.news-photo>a{display:block;background:#fff;overflow:hidden}
+.news-photo img{display:block;width:100%;height:auto;object-fit:contain;image-rendering:auto}
+.news-photo figcaption{padding:10px 12px;font:400 13px/1.5 system-ui,sans-serif;color:#344b40;background:#ecf2de;overflow-wrap:anywhere}
+.news-photo .photo-credit{display:block;margin-top:3px;font-size:12px;color:#526657}
+.news-photo .photo-credit a{color:#374a83;text-underline-offset:2px}
+.news-photo-product img{max-height:420px;object-fit:contain}
+.news-photo-gallery{display:grid;gap:12px;margin:16px 0 23px;align-items:start}
+.news-photo-gallery .news-photo{margin:0;min-width:0}
+.news-photo-gallery-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.news-photo-gallery-three img{aspect-ratio:1;object-fit:contain}
+.news-photo-gallery-tcg{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.news-photo-gallery-tcg img{max-height:350px;object-fit:contain}
+.news-feed .news-thumb-photo{background:#fff}
+.news-feed .news-thumb-photo>img{object-fit:contain;background:#182044}
+.news-thumb-trio{height:100%;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3px;padding:5px}
+.news-thumb-trio img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.home-page .story-vpet .story-art,.home-page .story-revival .story-art,.home-page .story-tcg .story-art{background:#fff;padding:4px}
+.home-page .story-vpet .story-art img,.home-page .story-revival .story-art img,.home-page .story-tcg .story-art img{filter:none;image-rendering:auto;width:100%;max-width:100%;max-height:90px;object-fit:contain}
+@media(max-width:530px){.news-photo-gallery-three{grid-template-columns:1fr}.news-photo-gallery-three img{max-height:240px}.news-photo-gallery-tcg{grid-template-columns:1fr}.news-photo-gallery-tcg .news-photo-product img{max-height:270px}.news-photo figcaption{font-size:12px}}
