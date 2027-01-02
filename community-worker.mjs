@@ -4,7 +4,7 @@ import './jogos.js';
 
 const GAMES=new Set([...globalThis.DGC_ORIGINAL_GAMES,...globalThis.DGC_TRANSLATED_GAMES].map(g=>g.id).concat('digimon-world-2'));
 const TOPICS=new Set([...GAMES,'noticia-wonderswan']);
-const ARTICLES=new Set(["noticia-digimon-rhapsody","noticia-digimon-world-legends","noticia-dmweb","noticia-tamer-odyssey","noticia-time-stranger","noticia-wonderswan-ptbr","noticia-vpet-beatbreak-color","noticia-digivice-revival-2026","noticia-tcg-malevolent-vii-ex14"]);
+const ARTICLES=new Set(["noticia-digimon-rhapsody","noticia-digimon-world-legends","noticia-dmweb","noticia-tamer-odyssey","noticia-time-stranger","noticia-wonderswan-ptbr","noticia-vpet-beatbreak-color","noticia-digivice-revival-2026","noticia-tcg-malevolent-vii-ex14","noticia-digimon-world-mods"]);
 const COOKIE='__Host-dgc-vote', HOUR=3600000, YEAR=31536000;
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const tokenRE=/^([0-9a-f-]{36})\.([0-9a-f]{64})$/;
