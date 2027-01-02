@@ -47,7 +47,15 @@
     .mod-card {text-align:left;cursor:default;line-height:1.3;}
     .mod-card h3 {font-size:25px;margin:0 0 8px;}
     .mod-card p {font-size:18px;margin:7px 0;}
-    .mod-card .primary-button {display:inline-block;margin-top:10px;}
+    .mod-card .primary-button {display:inline-block;margin-top:10px;text-decoration:none;}
+    .mod-card {transform:none!important;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;background:#fffdf4;border:2px solid #52765e;color:#193d34;padding:14px;box-shadow:0 3px 0 #a4bca0;}
+    .mod-card .mod-art {width:100%;height:142px;object-fit:contain;background:#182044;border-radius:3px;margin:0 0 10px;}
+    .mod-card .mod-credit {font:400 12px/1.4 system-ui,sans-serif;margin:0 0 10px;}
+    .mod-card .mod-status {font:700 12px/1.35 system-ui,sans-serif;background:#dcebd1;border:1px solid #8aaa83;padding:5px 8px;align-self:flex-start;margin:0 0 8px;}
+    .mod-card .mod-details {font:600 14px/1.4 system-ui,sans-serif;color:#245747;margin-top:12px;}
+    .mod-catalog-intro {background:#e1edcf;color:#193d34;border:2px solid #52765e;padding:16px;margin:0 0 20px;text-align:left;}
+    .mod-catalog-intro a {color:#193d34;font-weight:bold;}
+    .mod-catalog-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
     .mod-platform-heading {margin-top:25px;}
     @media(max-width:700px){.library-kinds{grid-template-columns:1fr;gap:12px;}.library-kind{min-height:78px;}}
 
@@ -376,7 +384,7 @@
 
   <script src="jogos.js?v=20261231"></script>
   <script src="catalogo-jogos.js?v=2"></script>
-  <script src="catalogo-mods.js?v=1"></script>
+  <script src="catalogo-mods.js?v=2"></script>
 
 <script data-section>
 (() => {
@@ -458,16 +466,18 @@
       tela.hidden=false;return;
     }
     catalogo.replaceChildren();
+    const intro=el('div','mod-catalog-intro');intro.append(el('h2','','Mods e remakes de Digimon World'),el('p','','Projetos independentes reunidos com créditos e links de origem. Patches exigem cópias próprias; não hospedamos imagens de disco.'));const special=el('a','','Leia o especial sobre o legado de Digimon World →');special.href='noticia-digimon-world-mods.html';intro.append(special);catalogo.append(intro);
     const platforms=[...new Set(catalogoMods.map(m=>m.plataforma))];
     platforms.forEach(platform=>{
       catalogo.append(el('h2','mod-platform-heading',platform));
-      const grid=el('div','console-grid');
+      const grid=el('div','console-grid mod-catalog-grid');
       catalogoMods.filter(m=>m.plataforma===platform).forEach(m=>{
         const card=el('article','library-node mod-card');
+        if(m.capa){const img=el('img','mod-art');img.src=m.capa;img.alt='Logotipo de '+m.titulo;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.hidden=true;});card.append(img);if(m.credito)card.append(el('p','mod-credit',m.credito));}if(m.status)card.append(el('span','mod-status',m.status));
         card.append(el('h3','',m.titulo),el('p','',m.jogo),el('p','',m.descricao));
         if(m.autor)card.append(el('p','','Autor: '+m.autor));
-        try{const url=new URL(m.url);if(url.protocol==='https:'){const a=el('a','primary-button','VER PROJETO →');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}}catch(_){}
-        grid.append(card);
+        try{const url=new URL(m.url);if(url.protocol==='https:'){const a=el('a','primary-button',m.linkLabel||'VER PROJETO ↗');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}}catch(_){}
+        const details=el('a','mod-details','Leia sobre este projeto →');details.href='noticia-digimon-world-mods.html#'+m.sec;card.append(details);grid.append(card);
       });catalogo.append(grid);
     });
     catalogo.hidden=false;

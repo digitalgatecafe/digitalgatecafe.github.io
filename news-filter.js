@@ -5,7 +5,7 @@
   const cards = [...document.querySelectorAll('[data-news-category]')];
   const title = document.getElementById('newsFeedTitle');
   const count = document.getElementById('newsCount');
-  const names = {todas:'Últimas matérias',jogos:'Jogos e traduções',vpets:'V-Pets e Digivices',tcg:'Digimon Card Game',fangames:'Fangames'};
+  const names = {todas:'Últimas matérias',jogos:'Jogos e traduções',vpets:'V-Pets e Digivices',tcg:'Digimon Card Game',fangames:'Fangames',mods:'Mods'};
   function render() {
     const selected = links.find(link => link.hash === location.hash) || links[0];
     const category = selected.dataset.newsFilter;
