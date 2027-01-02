@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://digitalgatecafe-github-io.ton1999r.workers.dev/sitemap.xml
