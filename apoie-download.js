@@ -1,7 +1,23 @@
 (() => {
   'use strict';
   // Ativar junto com a página de apoio, somente após autorização do responsável.
-  const PAYMENTS_ACTIVE = false;
+  const PAYMENTS_ACTIVE = true;
+  document.addEventListener('click', async event => {
+    const button = event.target instanceof Element ? event.target.closest('[data-copy-pix]') : null;
+    if(!button) return;
+    const box = button.closest('[data-pix-box]');
+    const field = box?.querySelector('[data-pix-key]');
+    const status = box?.querySelector('[data-pix-status]');
+    if(!field || !status) return;
+    try {
+      await navigator.clipboard.writeText(field.value);
+      status.textContent = 'Chave copiada! Cole no aplicativo do seu banco.';
+    } catch {
+      field.focus(); field.select(); field.setSelectionRange(0, field.value.length);
+      status.textContent = 'Chave selecionada. Copie manualmente e cole no aplicativo do banco.';
+    }
+  });
+  if (!document.querySelector('[data-support-download]')) return;
   if (!PAYMENTS_ACTIVE || !('HTMLDialogElement' in window) || !HTMLDialogElement.prototype.showModal) return;
   const key = 'dgc-support-invite-day';
   const day = () => new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10);
@@ -17,7 +33,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'support-download-dialog';
   dialog.setAttribute('aria-labelledby','supportInviteTitle');
-  dialog.innerHTML = '<div class="support-dialog-header"><span>DIGITAL GATE CAFÉ</span><button type="button" aria-label="Fechar convite" data-support-close>×</button></div><div class="support-dialog-body"><h2 id="supportInviteTitle">☕ Que tal pagar um café?</h2><p>Se você gosta do nosso trabalho, ajude o café a conquistar seu próprio domínio. O apoio é opcional e o conteúdo continua gratuito.</p><div class="support-dialog-goal"><span>Meta inicial para o domínio</span><strong>R$ 40</strong></div><ul class="support-amounts" aria-label="Sugestões de apoio"><li>R$ 2</li><li>R$ 5</li><li>R$ 10</li><li>R$ 20</li></ul><a class="support-link" href="apoie.html" target="_blank" rel="noopener noreferrer">APOIAR VIA PIX</a><div data-support-continue></div><p class="support-dialog-note">Você pode continuar sem contribuir.</p></div>';
+  dialog.innerHTML = '<div class="support-dialog-header"><span>DIGITAL GATE CAFÉ</span><button type="button" aria-label="Fechar convite" data-support-close>×</button></div><div class="support-dialog-body"><h2 id="supportInviteTitle">☕ Que tal pagar um café?</h2><p>Se você gosta do nosso trabalho, ajude o café a conquistar seu próprio domínio. O apoio é opcional e o conteúdo continua gratuito.</p><div class="support-dialog-goal"><span>Meta inicial para o domínio</span><strong>R$ 40</strong></div><ul class="support-amounts" aria-label="Sugestões de apoio"><li>R$ 2</li><li>R$ 5</li><li>R$ 10</li><li>R$ 20</li></ul><div class="support-pix" data-pix-box><label for="dialogPixKey">Chave Pix aleatória</label><input id="dialogPixKey" type="text" data-pix-key readonly value="262cd406-4840-47e3-ab01-77b757b26226" aria-label="Chave Pix aleatória"><button type="button" class="support-link" data-copy-pix>COPIAR CHAVE PIX</button><p data-pix-status role="status" aria-live="polite"></p></div><p class="support-dialog-note">Cole a chave no app do banco e confirme o favorecido. <a href="apoie.html" target="_blank" rel="noopener noreferrer">Saiba mais</a>.</p><div data-support-continue></div><p class="support-dialog-note">Você pode continuar sem contribuir.</p></div>';
   document.body.append(dialog);
   const continueBox = dialog.querySelector('[data-support-continue]');
   let original;
