@@ -1,6 +1,20 @@
 // Projetos de fãs verificados. Links externos; nunca inclui arquivos do jogo.
 const catalogoMods = [
   {
+    "titulo": "Digimon World: Reloaded",
+    "jogo": "Digimon World (1999)",
+    "plataforma": "PC · Remaster de fã",
+    "descricao": "Cenários em HD, modelos renovados, novos efeitos, árvore de habilidades, modos Classic e Reloaded e português brasileiro. Exige cópia legítima americana do original.",
+    "autor": "Digibaguette",
+    "status": "Disponível · Windows · gratuito",
+    "capa": "https://www.wornoutwill.com/wp-content/uploads/2026/12/gear-savanna-digimon-world-reloaded.webp",
+    "capaAlt": "Gear Savanna em Digimon World Reloaded",
+    "credito": "Captura: Digibaguette, via WornOutWill",
+    "url": "https://discord.com/invite/Cqv5Z89wbR",
+    "sec": "reloaded",
+    "linkLabel": "DISCORD OFICIAL ↗"
+  },
+  {
     "titulo": "Digimon World Forge",
     "jogo": "Digimon World (1999)",
     "plataforma": "PC · Remake de fã",

@@ -384,7 +384,7 @@
 
   <script src="jogos.js?v=20261231"></script>
   <script src="catalogo-jogos.js?v=2"></script>
-  <script src="catalogo-mods.js?v=2"></script>
+  <script src="catalogo-mods.js?v=3"></script>
 
 <script data-section>
 (() => {
@@ -473,7 +473,7 @@
       const grid=el('div','console-grid mod-catalog-grid');
       catalogoMods.filter(m=>m.plataforma===platform).forEach(m=>{
         const card=el('article','library-node mod-card');
-        if(m.capa){const img=el('img','mod-art');img.src=m.capa;img.alt='Logotipo de '+m.titulo;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.hidden=true;});card.append(img);if(m.credito)card.append(el('p','mod-credit',m.credito));}if(m.status)card.append(el('span','mod-status',m.status));
+        if(m.capa){const img=el('img','mod-art');img.src=m.capa;img.alt=m.capaAlt||'Logotipo de '+m.titulo;img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>{img.hidden=true;});card.append(img);if(m.credito)card.append(el('p','mod-credit',m.credito));}if(m.status)card.append(el('span','mod-status',m.status));
         card.append(el('h3','',m.titulo),el('p','',m.jogo),el('p','',m.descricao));
         if(m.autor)card.append(el('p','','Autor: '+m.autor));
         try{const url=new URL(m.url);if(url.protocol==='https:'){const a=el('a','primary-button',m.linkLabel||'VER PROJETO ↗');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);}}catch(_){}
