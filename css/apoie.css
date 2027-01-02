@@ -41,3 +41,13 @@
 .support-continue-link{display:block;padding:11px 8px;color:#243f35;text-decoration:underline;font:600 15px/1.5 system-ui,sans-serif;}
 .support-dialog-body .support-dialog-note{font-size:12px;margin-top:9px;}
 .support-download-dialog :focus-visible{outline:3px solid #6252a2;outline-offset:3px;}
+
+.support-pix{display:grid;gap:8px;margin:16px 0;text-align:left;}
+.support-pix label{font:600 14px/1.4 system-ui,sans-serif;}
+.support-pix input{width:100%;min-width:0;padding:10px;border:1px solid #53745e;background:#f4f8ed;color:#243f35;font:400 14px/1.4 system-ui,sans-serif;border-radius:0;}
+.support-pix input:focus-visible{outline:3px solid #6252a2;outline-offset:2px;}
+.support-pix .support-link{cursor:pointer;width:100%;white-space:normal;}
+.support-pix [data-pix-status]{font:600 13px/1.4 system-ui,sans-serif;}
+.support-pix [data-pix-status]:empty{display:none;}
+.support-dialog-body .support-pix{margin:12px 0 6px;}
+.support-download-dialog .support-dialog-body{padding:16px 20px;}
