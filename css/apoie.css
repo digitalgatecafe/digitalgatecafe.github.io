@@ -1,0 +1,26 @@
+/* Apoie o café — componentes isolados das outras páginas. */
+.support-cta,.support-page{--support-ink:#243f35;--support-line:#53745e;--support-light:#e1ebd0;--support-paper:#fffdf5;}
+.support-cta{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:24px 0 0;padding:18px 20px;border:1px solid var(--support-line);box-shadow:2px 3px 0 #b8c9a9;background:var(--support-light);color:var(--support-ink);}
+.support-cta h2{font-size:30px;line-height:1;margin:0 0 6px;}
+.support-cta p{font:400 14px/1.5 system-ui,sans-serif;margin:0;max-width:600px;}
+.support-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;color:var(--support-ink);background:var(--green);border:2px solid var(--support-line);box-shadow:2px 2px 0 #99ad86;font:400 24px/1 'Jersey 10',sans-serif;text-decoration:none;text-align:center;white-space:nowrap;}
+.support-link:hover{background:#d8e9bd;}
+.support-link:focus-visible,.support-page a:focus-visible{outline:3px solid var(--purple);outline-offset:4px;}
+.support-page{background:var(--cream);padding:clamp(16px,4vw,48px);color:var(--support-ink);}
+.support-hero{background:#171f3c;border:2px solid var(--purple);padding:clamp(20px,4vw,44px);color:#f9f0dd;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;}
+.support-hero .eyebrow{color:#a9d2a0;font-size:21px;letter-spacing:1px;}
+.support-hero h1{font-size:clamp(40px,7vw,65px);line-height:1;margin:10px 0 14px;}
+.support-hero p,.support-card p,.support-note{font:400 16px/1.65 system-ui,sans-serif;margin:0;}
+.support-motif{font-size:clamp(55px,11vw,110px);line-height:1;text-align:center;}
+.support-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:20px;}
+.support-card{min-width:0;border:1px solid var(--support-line);background:var(--support-paper);padding:clamp(18px,3vw,28px);box-shadow:2px 3px 0 #b8c9a9;}
+.support-card h2{font-size:31px;line-height:1.1;margin:0 0 12px;}
+.support-goal{font:400 48px/1.05 'Jersey 10',sans-serif;margin:20px 0 6px;}
+.support-status{display:block;background:var(--support-light);padding:12px 14px;border-left:4px solid var(--support-line);font:600 14px/1.5 system-ui,sans-serif;margin:14px 0;}
+.support-amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;list-style:none;margin:18px 0;padding:0;}
+.support-amounts li{text-align:center;background:var(--support-light);border:1px solid var(--support-line);padding:13px 4px;font:400 25px/1 'Jersey 10',sans-serif;}
+.support-card ul:not(.support-amounts){padding-left:20px;margin:10px 0;font:400 15px/1.7 system-ui,sans-serif;}
+.support-note{margin:20px 0 0;border-top:1px solid #c2cdb4;padding-top:16px;font-size:14px;}
+.support-about-cta{margin:20px auto;max-width:1120px;}
+.site-footer .support-footer-link{color:#bee4aa;text-decoration:underline;}
+@media(max-width:640px){.support-grid{grid-template-columns:1fr}.support-cta{align-items:flex-start;flex-direction:column;gap:12px}.support-link{white-space:normal}.support-hero{grid-template-columns:1fr}.support-motif{display:none}.support-about-cta{margin:16px 12px}.support-amounts li{font-size:22px}}
