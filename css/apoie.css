@@ -24,3 +24,20 @@
 .support-about-cta{margin:20px auto;max-width:1120px;}
 .site-footer .support-footer-link{color:#bee4aa;text-decoration:underline;}
 @media(max-width:640px){.support-grid{grid-template-columns:1fr}.support-cta{align-items:flex-start;flex-direction:column;gap:12px}.support-link{white-space:normal}.support-hero{grid-template-columns:1fr}.support-motif{display:none}.support-about-cta{margin:16px 12px}.support-amounts li{font-size:22px}}
+
+.support-article{margin:24px 16px 16px;flex-wrap:wrap;}
+.support-article h2{font:400 29px/1.1 'Jersey 10',sans-serif!important;color:#243f35!important;}
+.support-article p{color:#243f35!important;}
+.support-download-dialog{--support-line:#53745e;--support-light:#e1ebd0;--support-ink:#243f35;position:fixed;inset:0;margin:auto;width:min(94vw,460px);max-height:90vh;overflow:auto;background:#fffdf5;color:#243f35;border:2px solid #6252a2;padding:0;box-shadow:5px 5px 0 #11192d;}
+.support-download-dialog::backdrop{background:rgba(12,17,35,.72);}
+.support-dialog-header{background:#171f3c;color:#d8e9bd;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font:400 23px/1 'Jersey 10',sans-serif;}
+.support-dialog-header button{cursor:pointer;min-width:44px;min-height:44px;background:#d8e9bd;color:#243f35;border:2px solid #53745e;font:400 28px/1 'Jersey 10',sans-serif;}
+.support-dialog-body{padding:22px;text-align:center;}
+.support-dialog-body h2{font:400 38px/1.1 'Jersey 10',sans-serif;margin:0 0 10px;}
+.support-dialog-body p{font:400 15px/1.5 system-ui,sans-serif;margin:0;}
+.support-dialog-goal{display:grid;gap:4px;margin:16px 0;padding:12px;border:1px solid #53745e;background:#e1ebd0;font:400 14px/1.4 system-ui,sans-serif;}
+.support-dialog-goal strong{font:400 36px/1 'Jersey 10',sans-serif;}
+.support-dialog-body .support-link{width:100%;margin:0 0 9px;}
+.support-continue-link{display:block;padding:11px 8px;color:#243f35;text-decoration:underline;font:600 15px/1.5 system-ui,sans-serif;}
+.support-dialog-body .support-dialog-note{font-size:12px;margin-top:9px;}
+.support-download-dialog :focus-visible{outline:3px solid #6252a2;outline-offset:3px;}
