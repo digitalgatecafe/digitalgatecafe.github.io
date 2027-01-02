@@ -32,7 +32,7 @@
     toggle.setAttribute('aria-label', toggle.title);
     if (running && !document.hidden) timer = setInterval(() => {
       if (!(window.matchMedia('(hover: hover)').matches && card.matches(':hover')) && document.activeElement !== link) show(number === 2 ? 4 : 2);
-    }, 7000);
+    }, 3000);
   }
   for (const [btn,n] of [[two,2],[four,4]]) btn.onclick = () => {
     running = false;

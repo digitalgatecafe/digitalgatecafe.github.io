@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Notícias | Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/fangames.css?v=3"><link rel="icon" type="image/png" href="patamon.png"><link rel="stylesheet" href="css/editorial-news.css?v=1"><link rel="canonical" href="https://digitalgatecafe-github-io.ton1999r.workers.dev/noticias"><meta name="description" content="Notícias de Digimon em português: novidades dos videogames, V-Pets, Digivices, Digimon Card Game, traduções e fangames.">
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Notícias | Digital Gate Café</title><link rel="stylesheet" href="css/style.css?v=10"><link rel="stylesheet" href="css/fangames.css?v=3"><link rel="icon" type="image/png" href="patamon.png"><link rel="stylesheet" href="css/editorial-news.css?v=1"><link rel="stylesheet" href="css/cafe-layout.css?v=1"><link rel="canonical" href="https://digitalgatecafe-github-io.ton1999r.workers.dev/noticias"><meta name="description" content="Notícias de Digimon em português: novidades dos videogames, V-Pets, Digivices, Digimon Card Game, traduções e fangames.">
 </head>
-<body>
+<body class="news-page">
 <header class="site-header">
   <a href="index.html" class="logo pixel-cafe-logo" aria-label="Digital Gate Café — início">
     <span class="pixel-mug" aria-hidden="true"><i class="pixel-steam"></i><i class="pixel-cup"></i><i class="pixel-handle"></i><i class="pixel-saucer"></i></span>
@@ -81,8 +81,18 @@
       </div>
 
     </nav>
-<section class="section"><div class="section-heading"><h1>Notícias</h1><nav class="editorial-nav" aria-label="Categorias de notícias"><a href="#destaque">Jogos e traduções</a><a href="#vpets">V-Pets e Digivices</a><a href="#tcg">Card Game</a><a href="#fangames">Fangames</a></nav></div><article class="content-card featured-news" id="destaque">
-        <a class="feature-covers" href="noticia-wonderswan-ptbr.html" aria-label="Ler matéria especial sobre os quatro jogos traduzidos">
+<section class="section news-room" aria-labelledby="newsTitle">
+<header class="news-room-header"><div><h1 id="newsTitle">Notícias</h1><p>Jogos, traduções, V-Pets, cartas e projetos de fãs.</p></div></header>
+<nav class="news-filters" aria-label="Filtrar notícias">
+<a href="#todas" data-news-filter="todas" aria-current="true">Todas</a>
+<a href="#destaque" data-news-filter="jogos">Jogos e traduções</a>
+<a href="#vpets" data-news-filter="vpets">V-Pets e Digivices</a>
+<a href="#tcg" data-news-filter="tcg">Card Game</a>
+<a href="#fangames" data-news-filter="fangames">Fangames</a>
+</nav>
+<div class="news-list-heading" id="todas"><h2 id="newsFeedTitle">Últimas matérias</h2><span id="newsCount" role="status"></span></div>
+<div class="news-feed"><article class="content-card news-feed-card news-feature" id="destaque" data-news-category="jogos">
+        <a class="feature-covers news-thumb" href="noticia-wonderswan-ptbr.html" aria-label="Ler matéria especial sobre os quatro jogos traduzidos">
           <img src="1-Digimon-Anode-Cathode-Tamer-PTBR.png" alt="Capa de Digimon Anode/Cathode Tamer">
           <img src="2-Digimon-Adventure-02-Tag-Tamers-PTBR.png" alt="Capa de Digimon Adventure 02: Tag Tamers">
           <img src="3-Digimon-Adventure-02-D1-Tamers-PTBR.png" alt="Capa de Digimon Adventure 02: D1 Tamers">
@@ -91,38 +101,38 @@
         <div class="card-content">
           <span class="category">Destaque · Traduções de fãs</span>
           <h3><a href="noticia-wonderswan-ptbr.html">Quatro clássicos de Digimon do WonderSwan agora em português!</a></h3>
-          <p>Uma viagem de volta ao Mundo Digital, com quatro aventuras que chegam à nossa biblioteca em português brasileiro. Um presente para quem ama Digimon e guarda carinho pelos jogos do WonderSwan.</p>
+          <p>Quatro aventuras clássicas do WonderSwan chegam à nossa biblioteca em português brasileiro.</p>
           <p><strong>Traduções PT-BR: Mestre Tyranomon (MasterTyranomon).</strong></p>
           <a href="noticia-wonderswan-ptbr.html" class="primary-button">LER MATÉRIA →</a>
         </div>
-      </article><section class="editorial-section" id="vpets"><h2>V-Pets e Digivices</h2><div class="news-grid"><article class="content-card"><a href="noticia-vpet-beatbreak-color.html" class="editorial-card-cover" aria-label="Digital Monster COLOR BEATBREAK: dois V-Pets para celebrar o anime"><div class="news-editorial-banner news-editorial-vpet" aria-hidden="true"><span>DIGITAL MONSTER COLOR</span><strong>BEATBREAK</strong><small>V-Pets · Digital Gate Café</small></div></a><div class="card-content"><span class="category">V-Pets · 02/01/2027</span><h3><a href="noticia-vpet-beatbreak-color.html">Digital Monster COLOR BEATBREAK: dois V-Pets para celebrar o anime</a></h3><p>Conheça as duas edições BEATBREAK do Digital Monster COLOR, com cerca de 30 Digimon, tela colorida, e-Pulse e novidades de batalha.</p><a class="primary-button" href="noticia-vpet-beatbreak-color.html">LER MATÉRIA →</a></div></article>
-<article class="content-card"><a href="noticia-digivice-revival-2026.html" class="editorial-card-cover" aria-label="Digivice Ver. Revival recebe três novas versões de Adventure"><div class="news-editorial-banner news-editorial-vpet" aria-hidden="true"><span>DIGIVICE VER. REVIVAL</span><strong>ADVENTURE</strong><small>V-Pets · Digital Gate Café</small></div></a><div class="card-content"><span class="category">V-Pets · 02/01/2027</span><h3><a href="noticia-digivice-revival-2026.html">Digivice Ver. Revival recebe três novas versões de Adventure</a></h3><p>Koshiro, Takeru e Hikari ganharam novas versões do Digivice Ver. Revival, lançadas no Japão em 19 de dezembro de 2026.</p><a class="primary-button" href="noticia-digivice-revival-2026.html">LER MATÉRIA →</a></div></article></div></section><section class="editorial-section" id="tcg"><h2>Digimon Card Game (TCG)</h2><div class="news-grid"><article class="content-card"><a href="noticia-tcg-malevolent-vii-ex14.html" class="editorial-card-cover" aria-label="Malevolent VII (EX-14): o Digimon Card Game começa 2027 com os Sete Grandes Lordes Demônios"><div class="news-editorial-banner news-editorial-tcg" aria-hidden="true"><span>DIGIMON CARD GAME</span><strong>EX-14</strong><small>TCG · Digital Gate Café</small></div></a><div class="card-content"><span class="category">TCG · 02/01/2027</span><h3><a href="noticia-tcg-malevolent-vii-ex14.html">Malevolent VII (EX-14): o Digimon Card Game começa 2027 com os Sete Grandes Lordes Demônios</a></h3><p>Veja o lançamento previsto do extra booster EX-14 Malevolent VII, suas raridades e a programação de novidades do Digimon Card Game em 2027.</p><a class="primary-button" href="noticia-tcg-malevolent-vii-ex14.html">LER MATÉRIA →</a></div></article></div></section><section class="fan-news" id="fangames" aria-labelledby="fanNewsTitle">
-  <div class="fan-news-heading"><h2 id="fanNewsTitle">Fangames em destaque</h2><p>Projetos feitos por fãs que merecem a nossa atenção.</p></div>
-  <div class="fan-news-grid">
-    <article class="fan-news-card fan-rhapsody"><div class="fan-project-banner"><span>Projeto de GGG</span><strong>Digimon<br>Rhapsody</strong></div><a class="fan-cover" href="noticia-digimon-rhapsody.html"><img src="assets/fangames/rhapsody-horizonte.png" alt="Arte de Rhapsody: Hiro e Gammamon observam uma ameaça brilhante sobre a cidade" width="1000" height="643" loading="lazy"><span>Arte divulgada por GGG</span></a><div class="fan-news-body">
-      <span class="fan-news-meta">31/12/2026 · Em desenvolvimento</span>
-      <h3><a href="noticia-digimon-rhapsody.html">Uma nova aventura em pixel art</a></h3>
+      </article>
+<article class="content-card news-feed-card" id="vpets" data-news-category="vpets"><a href="noticia-vpet-beatbreak-color.html" class="editorial-card-cover news-thumb" aria-label="Digital Monster COLOR BEATBREAK: dois V-Pets para celebrar o anime"><div class="news-editorial-banner news-editorial-vpet" aria-hidden="true"><span>DIGITAL MONSTER COLOR</span><strong>BEATBREAK</strong></div></a><div class="card-content"><span class="category">V-Pets · 02/01/2027</span><h3><a href="noticia-vpet-beatbreak-color.html">Digital Monster COLOR BEATBREAK: dois V-Pets para celebrar o anime</a></h3><p>Conheça as duas edições BEATBREAK do Digital Monster COLOR, com cerca de 30 Digimon, tela colorida, e-Pulse e novidades de batalha.</p><a class="primary-button" href="noticia-vpet-beatbreak-color.html">LER MATÉRIA →</a></div></article>
+<article class="content-card news-feed-card" data-news-category="vpets"><a href="noticia-digivice-revival-2026.html" class="editorial-card-cover news-thumb" aria-label="Digivice Ver. Revival recebe três novas versões de Adventure"><div class="news-editorial-banner news-editorial-vpet" aria-hidden="true"><span>DIGIVICE VER. REVIVAL</span><strong>ADVENTURE</strong></div></a><div class="card-content"><span class="category">V-Pets · 02/01/2027</span><h3><a href="noticia-digivice-revival-2026.html">Digivice Ver. Revival recebe três novas versões de Adventure</a></h3><p>Koshiro, Takeru e Hikari ganharam novas versões do Digivice Ver. Revival, lançadas no Japão em 19 de dezembro de 2026.</p><a class="primary-button" href="noticia-digivice-revival-2026.html">LER MATÉRIA →</a></div></article>
+<article class="content-card news-feed-card" id="tcg" data-news-category="tcg"><a href="noticia-tcg-malevolent-vii-ex14.html" class="editorial-card-cover news-thumb" aria-label="Malevolent VII (EX-14): o Digimon Card Game começa 2027 com os Sete Grandes Lordes Demônios"><div class="news-editorial-banner news-editorial-tcg" aria-hidden="true"><span>DIGIMON CARD GAME</span><strong>EX-14</strong></div></a><div class="card-content"><span class="category">TCG · 02/01/2027</span><h3><a href="noticia-tcg-malevolent-vii-ex14.html">Malevolent VII (EX-14): o Digimon Card Game começa 2027 com os Sete Grandes Lordes Demônios</a></h3><p>Veja o lançamento previsto do extra booster EX-14 Malevolent VII, suas raridades e a programação de novidades do Digimon Card Game em 2027.</p><a class="primary-button" href="noticia-tcg-malevolent-vii-ex14.html">LER MATÉRIA →</a></div></article>
+<article class="content-card news-feed-card fan-rhapsody" id="fangames" data-news-category="fangames"><a class="fan-cover news-thumb" href="noticia-digimon-rhapsody.html"><img src="assets/fangames/rhapsody-horizonte.png" alt="Arte de Rhapsody: Hiro e Gammamon observam uma ameaça brilhante sobre a cidade" width="1000" height="643" loading="lazy"><span>Arte divulgada por GGG</span></a><div class="card-content">
+      <span class="category">Fangames · 31/12/2026 · Em desenvolvimento</span>
+      <p class="news-project-name">Digimon Rhapsody · Projeto de GGG</p><h3><a href="noticia-digimon-rhapsody.html">Uma nova aventura em pixel art</a></h3>
       <p>Um fangame sem fins lucrativos que vem chamando atenção pelo visual retrô e pela proposta de combate com inspirações táticas.</p>
       <div class="fan-news-actions"><a class="primary-button" href="noticia-digimon-rhapsody.html">LER MATÉRIA →</a><a class="fan-social" href="https://x.com/rastadog77" target="_blank" rel="noopener noreferrer">@rastadog77 ↗</a></div>
     </div></article>
-    <article class="fan-news-card fan-legends"><div class="fan-project-banner"><span>Projeto de Zour</span><strong>Digimon World<br>Legends</strong></div><a class="fan-cover" href="noticia-digimon-world-legends.html"><img src="assets/fangames/world-legends-brasoes-2025.jpg" alt="Captura de Digimon World Legends: domador em mapa gramado, parceiro Digimon e brasões digitais na interface" width="1000" height="563" loading="lazy"><span>Captura de Zour · jan/2025</span></a><div class="fan-news-body">
-      <span class="fan-news-meta">31/12/2026 · Em desenvolvimento</span>
-      <div class="fan-mini-media"><a class="fan-mini-link" href="https://x.com/Zour_Dev/status/2136298179943444778" target="_blank" rel="noopener noreferrer">▶ DigiCentral · vídeo</a><a class="fan-mini-link" href="https://x.com/Zour_Dev/status/2136650979864953058" target="_blank" rel="noopener noreferrer">▶ Digimentais · vídeo</a></div><h3><a href="noticia-digimon-world-legends.html">O legado de Dawn e Dusk encontra novas ideias</a></h3>
+<article class="content-card news-feed-card fan-legends" data-news-category="fangames"><a class="fan-cover news-thumb" href="noticia-digimon-world-legends.html"><img src="assets/fangames/world-legends-brasoes-2025.jpg" alt="Captura de Digimon World Legends: domador em mapa gramado, parceiro Digimon e brasões digitais na interface" width="1000" height="563" loading="lazy"><span>Captura de Zour · jan/2025</span></a><div class="card-content">
+      <span class="category">Fangames · 31/12/2026 · Em desenvolvimento</span>
+      <p class="news-project-name">Digimon World Legends · Projeto de Zour</p><div class="fan-mini-media"><a class="fan-mini-link" href="https://x.com/Zour_Dev/status/2136298179943444778" target="_blank" rel="noopener noreferrer">▶ DigiCentral · vídeo</a><a class="fan-mini-link" href="https://x.com/Zour_Dev/status/2136650979864953058" target="_blank" rel="noopener noreferrer">▶ Digimentais · vídeo</a></div><h3><a href="noticia-digimon-world-legends.html">O legado de Dawn e Dusk encontra novas ideias</a></h3>
       <p>Um RPG gratuito anunciado para PC e Android, inspirado nos clássicos do Nintendo DS e com planos de exploração e experiências multiplayer.</p>
       <div class="fan-news-actions"><a class="primary-button" href="noticia-digimon-world-legends.html">LER MATÉRIA →</a><a class="fan-social" href="https://x.com/Zour_Dev" target="_blank" rel="noopener noreferrer">@Zour_Dev ↗</a></div>
     </div></article>
-<article class="fan-news-card fan-dmweb"><div class="fan-project-banner"><span>Projeto DigitalLink</span><strong>Digital Monster<br>ver. Web</strong></div><a class="fan-cover" href="noticia-dmweb.html"><img src="https://media.foundplay.io/media/tyiqeFq4F-i5JOgm-w828.webp" alt="Tela de personalização do domador no DMWeb" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Captura via Foundplay</span></a><div class="fan-news-body"><span class="fan-news-meta">31/12/2026 · Jogável no navegador</span><h3><a href="noticia-dmweb.html">O V-Pet que cabe no seu navegador</a></h3><p>Cuide do parceiro, descubra digivoluções, explore Quest Paths e participe de batalhas e eventos online.</p><div class="fan-news-actions"><a class="primary-button" href="noticia-dmweb.html">LER MATÉRIA →</a><a class="fan-social" href="https://dmweb.digitallink.games/" target="_blank" rel="noopener noreferrer">Jogar ↗</a><a class="fan-social" href="https://x.com/dmwebgame" target="_blank" rel="noopener noreferrer">@dmwebgame ↗</a></div></div></article><article class="fan-news-card fan-odyssey"><div class="fan-project-banner"><span>Projeto DigitalLink</span><strong>Digital Link:<br>Tamer Odyssey</strong></div><a class="fan-cover" href="noticia-tamer-odyssey.html"><img src="https://odyssey.digitallink.games/home/tohu.webp" alt="Tohu City no Digital Link: Tamer Odyssey" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Captura do projeto</span></a><div class="fan-news-body"><span class="fan-news-meta">31/12/2026 · Beta pública</span><h3><a href="noticia-tamer-odyssey.html">Do V-Pet à exploração do Mundo Digital</a></h3><p>Explore o servidor com seu parceiro, construa um lar e encare chefes com outros domadores. Conectado ao DMWeb.</p><div class="fan-news-actions"><a class="primary-button" href="noticia-tamer-odyssey.html">LER MATÉRIA →</a><a class="fan-social" href="https://odyssey.digitallink.games/" target="_blank" rel="noopener noreferrer">Jogar ↗</a><a class="fan-social" href="https://x.com/dmwebgame" target="_blank" rel="noopener noreferrer">@dmwebgame ↗</a></div></div></article>
-  </div>
-</section><div class="news-grid"><article class="content-card">
+<article class="content-card news-feed-card fan-dmweb" data-news-category="fangames"><a class="fan-cover news-thumb" href="noticia-dmweb.html"><img src="https://media.foundplay.io/media/tyiqeFq4F-i5JOgm-w828.webp" alt="Tela de personalização do domador no DMWeb" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Captura via Foundplay</span></a><div class="card-content"><span class="category">Fangames · 31/12/2026 · Jogável no navegador</span><p class="news-project-name">Digital Monster ver. Web · Projeto DigitalLink</p><h3><a href="noticia-dmweb.html">O V-Pet que cabe no seu navegador</a></h3><p>Cuide do parceiro, descubra digivoluções, explore Quest Paths e participe de batalhas e eventos online.</p><div class="fan-news-actions"><a class="primary-button" href="noticia-dmweb.html">LER MATÉRIA →</a><a class="fan-social" href="https://dmweb.digitallink.games/" target="_blank" rel="noopener noreferrer">Jogar ↗</a><a class="fan-social" href="https://x.com/dmwebgame" target="_blank" rel="noopener noreferrer">@dmwebgame ↗</a></div></div></article>
+<article class="content-card news-feed-card fan-odyssey" data-news-category="fangames"><a class="fan-cover news-thumb" href="noticia-tamer-odyssey.html"><img src="https://odyssey.digitallink.games/home/tohu.webp" alt="Tohu City no Digital Link: Tamer Odyssey" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Captura do projeto</span></a><div class="card-content"><span class="category">Fangames · 31/12/2026 · Beta pública</span><p class="news-project-name">Digital Link: Tamer Odyssey · Projeto DigitalLink</p><h3><a href="noticia-tamer-odyssey.html">Do V-Pet à exploração do Mundo Digital</a></h3><p>Explore o servidor com seu parceiro, construa um lar e encare chefes com outros domadores. Conectado ao DMWeb.</p><div class="fan-news-actions"><a class="primary-button" href="noticia-tamer-odyssey.html">LER MATÉRIA →</a><a class="fan-social" href="https://odyssey.digitallink.games/" target="_blank" rel="noopener noreferrer">Jogar ↗</a><a class="fan-social" href="https://x.com/dmwebgame" target="_blank" rel="noopener noreferrer">@dmwebgame ↗</a></div></div></article>
+<article class="content-card news-feed-card" data-news-category="jogos">
 
- <a href="noticia-time-stranger.html">
+ <a class="news-thumb" href="noticia-time-stranger.html">
   <img src="digimon-story-time-stranger-expansion-dlc-in-development-v0-mn3zxc6ydiqg1.webp"
        alt="Digimon Story Time Stranger"
        style="width: 100%; display: block;">
 </a>
 
           <div class="card-content">
-            <span class="category">Notícias</span>
+            <span class="category">Jogos</span>
             
 <h3>
   <a href="noticia-time-stranger.html">
@@ -131,11 +141,8 @@
 </h3>
 <p>
   Anunciada em 3 de setembro de 2026, a expansão
-  A Hero's Eternal Legacy trará uma nova aventura
-  <a href="noticia-time-stranger.html" class="primary-button">
-  LER NOTÍCIA →
-</a>
-</p>
+  A Hero's Eternal Legacy trará uma nova aventura.</p><a href="noticia-time-stranger.html" class="primary-button">
+  LER MATÉRIA →</a>
 
 <p>
   <a href="https://www.bandainamcoent.com/pt_br/news/digimon-story-time-stranger-a-heros-eternal-legacy-expansion"
@@ -147,7 +154,8 @@
 
           </div>
 
-        </article></div></section>
+        </article></div>
+</section>
 </main>
 <footer class="site-footer">
 
@@ -160,7 +168,7 @@
       <small style="font-family:system-ui,sans-serif;font-size:11px;color:#d8dedf;">Visualizações de páginas · <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer" style="color:#bee4aa;">Privacidade</a></small>
     </div>
   </footer>
-<script src="portal.js" defer></script>
+<script src="portal.js" defer></script><script src="news-filter.js?v=1" defer></script>
 <script src="digimon-da-semana.js?v=1" defer></script>
 </body>
 </html>
